@@ -110,9 +110,13 @@ await t('ORIGINALE con testo vuoto (blocco non mappato) → resta il contenuto s
   const db = await dbCon('ORIGINALE', { orig: { ...originali, 'EC-05': '' } }); await db.prepare("UPDATE claim_blocks SET stato_replicato='TRANSITORIA' WHERE block_id='EC-03'").run()
   const home = await pagina('/', db); assert.ok(home.includes(originali['EC-05'])); assert.ok(home.includes('TESTO-TRANS-PREZZI'))
 })
-await t('TRANSITORIA vuota → nessun output del blocco (regione rimossa), non il vecchio contenuto', async () => {
+await t('TRANSITORIA vuota → fail-closed: resta il template statico del blocco (mai blocco vuoto, mai pagina rotta); gli altri blocchi seguono D1', async () => {
   const db = await dbCon('TRANSITORIA', { mod: { 'EC-05': { versione_transitoria: '' } } })
-  const home = await pagina('/', db); assert.ok(!home.includes(originali['EC-05'].trim().slice(0, 200))); assert.ok(!/claim:EC-05/.test(home))
+  const home = await pagina('/', db); assert.ok(home.includes(originali['EC-05'])); assert.ok(!/claim:EC-05/.test(home)); assert.ok(home.includes('TESTO-TRANS-PREZZI'))
+})
+await t('AUTORIZZATA con autorizzata e transitoria vuote → template statico del blocco', async () => {
+  const db = await dbCon('AUTORIZZATA', { mod: { 'EC-05': { versione_autorizzata: '', versione_transitoria: '' } } })
+  const home = await pagina('/', db); assert.ok(home.includes(originali['EC-05'])); assert.ok(!/claim:EC-05/.test(home))
 })
 await t('fail-closed del render: marcatore atteso mancante → eccezione (mai pagina con contenuto statico per errore); blocco assente da D1 → eccezione', async () => {
   const db = await dbCon('TRANSITORIA'); const privo = { fetch: async () => new Response(leggi('/').replace('<!--claim:EC-05-->', ''), { status: 200, headers: { 'Content-Type': 'text/html' } }) }
@@ -120,27 +124,32 @@ await t('fail-closed del render: marcatore atteso mancante → eccezione (mai pa
   await db.prepare("DELETE FROM claim_blocks WHERE block_id='EC-03'").run()
   await assert.rejects(pagina('/', db), /EC-03/)
 })
-await t('servePagina: render spento (default) → asset statico senza marcatori, D1 non toccato', async () => {
-  const dbRotto = { prepare() { throw new Error('D1 NON deve essere letto') } }
-  const res = await R.servePagina({ request: new Request('https://www.ecura.it/'), env: { DB: dbRotto, ASSETS: assets } }, '/')
-  assert.equal(await res.text(), senza(leggi('/')))
+await t('servePagina: nessun flag env governa il render — ORIGINALE = template byte-identico, TRANSITORIA = testo D1 (anche con env vecchio CLAIM_RENDER_ATTIVO assente/0/off)', async () => {
+  assert.equal(R.renderAttivo, undefined, 'il gate env e\' stato eliminato')
+  for (const flag of [undefined, '0', 'off', '1']) {
+    const env0 = flag === undefined ? {} : { CLAIM_RENDER_ATTIVO: flag }
+    const dbT = await dbCon('TRANSITORIA'); const rt = await R.servePagina({ request: new Request('https://www.ecura.it/'), env: { DB: dbT, ASSETS: assets, ...env0 }, waitUntil: p => p }, '/', { cache: null, now: NOW })
+    assert.equal(rt.status, 200); assert.ok((await rt.text()).includes('TESTO-TRANS-PREZZI'), 'flag=' + flag)
+  }
+  const dbO = await dbCon('ORIGINALE'); const ro = await R.servePagina({ request: new Request('https://www.ecura.it/'), env: { DB: dbO, ASSETS: assets }, waitUntil: p => p }, '/', { cache: null, now: NOW })
+  assert.equal(await ro.text(), senza(leggi('/')), 'ORIGINALE: pagina = template')
 })
-await t('servePagina: render acceso + D1 giù + cache → ultima pagina buona (stale); senza cache → 503 neutra, mai ORIGINALE', async () => {
+await t('servePagina: D1 giù + cache → ultima pagina buona (stale); senza cache → 503 neutra, mai ORIGINALE', async () => {
   const db = await dbCon('TRANSITORIA'); const m = new Map()
   const cache = { match: async r => { const x = m.get(r.url); return x ? x.clone() : undefined }, put: async (r, res) => { m.set(r.url, res.clone()) } }
-  const ctx = { request: new Request('https://www.ecura.it/'), env: { DB: db, ASSETS: assets, CLAIM_RENDER_ATTIVO: '1' }, waitUntil: p => p }
+  const ctx = { request: new Request('https://www.ecura.it/'), env: { DB: db, ASSETS: assets }, waitUntil: p => p }
   const ok = await R.servePagina(ctx, '/', { cache, now: NOW }); assert.equal(ok.status, 200); assert.ok((await ok.text()).includes('TESTO-TRANS-PREZZI'))
   await new Promise(r => setTimeout(r, 10))
   const giu = { prepare() { throw new Error('D1 giu') } }
-  const stale = await R.servePagina({ ...ctx, env: { DB: giu, ASSETS: assets, CLAIM_RENDER_ATTIVO: '1' } }, '/', { cache, now: new Date(NOW.getTime() + 3600e3) })
+  const stale = await R.servePagina({ ...ctx, env: { DB: giu, ASSETS: assets } }, '/', { cache, now: new Date(NOW.getTime() + 3600e3) })
   const txt = await stale.text(); assert.equal(stale.status, 200); assert.ok(txt.includes('TESTO-TRANS-PREZZI')); assert.ok(!txt.includes(originali['EC-03'].trim().slice(0, 200)))
   assert.ok(!stale.headers.has('x-claim-cached-at'))
-  const err = await R.servePagina({ ...ctx, env: { DB: giu, ASSETS: assets, CLAIM_RENDER_ATTIVO: '1' } }, '/', { cache: null, now: NOW })
+  const err = await R.servePagina({ ...ctx, env: { DB: giu, ASSETS: assets } }, '/', { cache: null, now: NOW })
   assert.equal(err.status, 503); const e = await err.text(); assert.ok(!/ORIGINALE|claim|stato|sincroniz/i.test(e)); assert.equal(err.headers.get('Cache-Control'), 'no-store')
 })
 await t('servePagina: POST o URL non canonico passano all\'asset, invariati', async () => {
   const visti = []; const a = { fetch: async r => { visti.push(r.method + ' ' + new URL(r.url).pathname); return new Response('ASSET') } }
-  const env = { DB: null, ASSETS: a, CLAIM_RENDER_ATTIVO: '1' }
+  const env = { DB: null, ASSETS: a }
   assert.equal(await (await R.servePagina({ request: new Request('https://www.ecura.it/', { method: 'POST', body: 'x' }), env }, '/')).text(), 'ASSET')
   assert.equal(await (await R.servePagina({ request: new Request('https://www.ecura.it/index.html'), env }, '/')).text(), 'ASSET')
   assert.deepEqual(visti, ['POST /', 'GET /index.html'])

@@ -76,8 +76,9 @@ export function riferimentoAutorizzazione(row, formato) {
 /**
  * Decide cosa emettere per UN blocco. Restituisce SEMPRE un esito; non lancia.
  *   ORIGINALE   -> versione_originale
- *   TRANSITORIA -> versione_transitoria se non vuota, altrimenti nessun output
- *   AUTORIZZATA -> versione_autorizzata se non vuota, altrimenti TRANSITORIA (catena)
+ *   TRANSITORIA -> versione_transitoria se non vuota, altrimenti template statico (statico=true)
+ *   AUTORIZZATA -> versione_autorizzata se non vuota, altrimenti TRANSITORIA (catena), a sua volta vuota -> template statico
+ * Regola "il render segue lo stato del CRM, fail-closed su testo mancante": mai blocco vuoto, mai pagina rotta.
  * Fail-closed: replica null/stale -> TRANSITORIA. MAI ORIGINALE per default.
  */
 export function risolviBlocco(row, now = new Date(), cfg = {}) {
@@ -87,7 +88,7 @@ export function risolviBlocco(row, now = new Date(), cfg = {}) {
   let effettivo = stale ? 'TRANSITORIA' : dichiarato;
   let motivo = stale ? (dichiarato ? 'replica_stale' : 'replica_assente') : null;
 
-  if (!row) return { block_id: null, stato_dichiarato: null, stato_effettivo: 'TRANSITORIA', testo: '', riferimento: '', motivo_fallback: 'blocco_assente' };
+  if (!row) return { block_id: null, stato_dichiarato: null, stato_effettivo: 'TRANSITORIA', testo: '', riferimento: '', motivo_fallback: 'blocco_assente', statico: true };
 
   if (effettivo === 'AUTORIZZATA' && !nonVuoto(row.versione_autorizzata)) {
     effettivo = 'TRANSITORIA';
@@ -106,9 +107,10 @@ export function risolviBlocco(row, now = new Date(), cfg = {}) {
     testo = row.versione_autorizzata;
     riferimento = riferimentoAutorizzazione(row, cfg.formatoRiferimento);
   }
-  // ORIGINALE senza testo in D1 (blocco non mappato, es. EC-02): il blocco NON sostituisce nulla, resta il contenuto statico del
-  // template. Una pagina non perde mai contenuto per un blocco non mappato. (Diverso da TRANSITORIA vuota: li' non si emette nulla.)
-  const statico = effettivo === 'ORIGINALE' && !nonVuoto(row.versione_originale);
+  // Testo D1 assente/vuoto per lo stato effettivo (ORIGINALE non mappato, es. EC-02; TRANSITORIA vuota; AUTORIZZATA->TRANSITORIA vuota):
+  // il blocco NON sostituisce nulla, resta il contenuto statico del template (fail-closed: mai blocco vuoto, mai contenuto perso).
+  const statico = !nonVuoto(testo);
+  if (statico && effettivo !== 'ORIGINALE' && !motivo) motivo = 'testo_assente_template';
   return { block_id: row.block_id, stato_dichiarato: dichiarato, stato_effettivo: effettivo, testo, riferimento, motivo_fallback: motivo, statico };
 }
 

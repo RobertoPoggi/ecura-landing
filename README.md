@@ -39,7 +39,7 @@ Il JSON-LD `MedicalDevice` / `Product` / `offers` e' emesso solo se EC-03 emette
 
 **Se D1 non risponde:** si serve l'ultima pagina buona dalla cache (fino a `stale_max_ore`, 24 h); senza cache, pagina di errore 503 neutra. Mai ORIGINALE, nessun messaggio al pubblico. Un purge fallito o non configurato imposta `purge_pending=1` e il purge successivo invalida tutte le pagine.
 
-**Interruttore.** `CLAIM_RENDER_ATTIVO` (variabile Cloudflare Pages): assente o `0` = le pagine sono servite come file statici (senza marcatori), nessuna dipendenza da D1. Impostarlo a `1` solo dopo seed, secret e verifica su staging.
+**Nessun interruttore env.** Il render delle pagine gestite segue SOLO lo stato dei blocchi replicato dal CRM in D1 (la variabile `CLAIM_RENDER_ATTIVO` e' stata eliminata il 30/11/2026 e, se ancora presente nel dashboard, e' ignorata e va rimossa): ORIGINALE = template statico, TRANSITORIA/AUTORIZZATA = testo D1; testo D1 assente o vuoto = template statico per quel blocco (fail-closed, mai blocco vuoto). Vedi `docs/claim-dm/RENDER.md`.
 
 **Secret** (Cloudflare Pages): `CLAIM_SYNC_TOKEN` (CRM -> landing), `CF_ZONE_ID` e `CF_PURGE_TOKEN` (purge cache). Per la riconciliazione: `CRM_BASE_URL` e `CRM_CLAIM_TOKEN`.
 

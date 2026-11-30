@@ -44,7 +44,7 @@ export function applicaBlocchi(html, path, risolti) {
     visti.add(id);
     const r = risolti[id];
     if (!r) throw new Error(`blocco ${id} assente da D1`);
-    return r.statico ? interno : htmlBlocco(r); // ORIGINALE senza testo: resta il contenuto statico del template
+    return r.statico ? interno : htmlBlocco(r); // testo D1 assente/vuoto (ORIGINALE, TRANSITORIA o AUTORIZZATA): resta il contenuto statico del template
   });
   for (const id of (PAGINE[path] || {}).blocchi || []) if (!visti.has(id)) throw new Error(`marcatore ${id} mancante in ${path}`);
   if (/<!--\/?claim:/.test(out)) throw new Error('marcatori claim residui');
@@ -104,7 +104,6 @@ export function potaJsonLd(html) {
 }
 
 // ---- pagina completa ----
-export const renderAttivo = env => ['1', 'true', 'on'].includes(String((env && env.CLAIM_RENDER_ATTIVO) ?? '').toLowerCase());
 const HDR_DA_NON_COPIARE = ['content-length', 'content-encoding', 'etag', 'last-modified', 'transfer-encoding'];
 
 /** Renderizza una pagina: asset statico + blocchi da D1. LANCIA se D1/asset non sono disponibili (il chiamante fa stale-if-error). */
@@ -128,26 +127,20 @@ export async function renderPagina({ path, request, env, now = new Date() }) {
   return new Response(html, { status: 200, headers: h });
 }
 
-/** Toglie i marcatori lasciando il contenuto statico del template (render spento o blocco inerte). */
+/** Toglie i marcatori lasciando il contenuto statico del template (blocco inerte; usato dalla capture e dai test). */
 export const senzaMarcatori = html => html.replace(RE_BLOCCO, (m, id, interno) => interno);
 
 /**
  * Punto d'ingresso delle Pages Function.
  *  - metodi diversi da GET/HEAD, o URL senza "/" finale (redirect canonico dell'asset): si passa all'asset, invariato;
- *  - render spento (default): asset statico SENZA marcatori, nessuna dipendenza da D1;
- *  - render acceso: blocchi da D1 con stale-if-error (cache -> ultima pagina buona; altrimenti pagina di errore gestita).
+ *  - il render segue SOLO lo stato replicato dal CRM in D1 (nessun flag env): ORIGINALE -> template, TRANSITORIA/AUTORIZZATA -> testo D1,
+ *    testo D1 assente/vuoto -> template per quel blocco (fail-closed, mai blocco vuoto);
+ *  - D1/asset non disponibili: stale-if-error (cache -> ultima pagina buona; altrimenti pagina di errore gestita, mai un default non verificato).
  */
 export async function servePagina(context, path, { cache, now } = {}) {
   const { request, env } = context;
   const url = new URL(request.url);
   if (!['GET', 'HEAD'].includes(request.method) || url.pathname !== path) return env.ASSETS.fetch(request);
-  if (!renderAttivo(env)) {
-    const asset = await env.ASSETS.fetch(request);
-    const tipo = asset.headers.get('Content-Type') || '';
-    if (!asset.ok || !tipo.includes('text/html') || request.method === 'HEAD') return asset;
-    const h = new Headers(asset.headers); for (const k of HDR_DA_NON_COPIARE) h.delete(k);
-    return new Response(senzaMarcatori(await asset.text()), { status: asset.status, headers: h });
-  }
   const chiave = new Request(new URL(path, request.url).toString(), { method: 'GET' });
   const c = cache !== undefined ? cache : (typeof caches !== 'undefined' ? caches.default : null);
   const cfg = env.DB ? await leggiConfig(env.DB).catch(() => ({})) : {};

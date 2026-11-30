@@ -1,3 +1,3 @@
-// Pagina con blocchi claim (Claim DM). Render spento di default (CLAIM_RENDER_ATTIVO): asset statico, senza dipendenze da D1.
+// Pagina con blocchi claim (Claim DM). Il render segue SOLO lo stato dei blocchi replicato dal CRM in D1 (nessun flag env); testo D1 assente -> template statico (fail-closed).
 import { servePagina } from '../_lib/claim-render.js';
 export const onRequest = (context) => servePagina(context, '/come-funziona-bracciale-ecura/');

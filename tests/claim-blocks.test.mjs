@@ -25,8 +25,9 @@ await t('AUTORIZZATA con versione_autorizzata NULL → emette la TRANSITORIA (ca
   assert.equal(r.testo, 'TESTO-TRANS'); assert.equal(r.stato_effettivo, 'TRANSITORIA'); assert.equal(r.motivo_fallback, 'autorizzata_non_disponibile'); assert.equal(r.riferimento, '')
 })
 await t('AUTORIZZATA con autorizzata vuota ("") → catena su TRANSITORIA', () => assert.equal(L.risolviBlocco(row({ stato_replicato: 'AUTORIZZATA', versione_autorizzata: '' }), NOW).testo, 'TESTO-TRANS'))
-await t('AUTORIZZATA e TRANSITORIA vuota → nessun output (mai ORIGINALE)', () => {
+await t('AUTORIZZATA e TRANSITORIA vuota → fail-closed: template statico per il blocco (statico=true), mai testo ORIGINALE da D1, mai blocco vuoto', () => {
   const r = L.risolviBlocco(row({ stato_replicato: 'AUTORIZZATA', versione_transitoria: '' }), NOW); assert.equal(r.testo, ''); assert.ok(!r.testo.includes('ORIG'))
+  assert.equal(r.statico, true); assert.equal(r.motivo_fallback, 'autorizzata_non_disponibile')
 })
 await t('AUTORIZZATA + provvedimento VUOTO → solo versione_autorizzata, nessun riferimento (anche con formato in D1)', () => {
   const r = L.risolviBlocco(row({ stato_replicato: 'AUTORIZZATA', versione_autorizzata: 'TESTO-AUT' }), NOW, FMT)
@@ -407,10 +408,12 @@ await t('ORIGINALE con testo vuoto → contenuto statico intatto (statico=true, 
     assert.equal(r.stato_effettivo, 'ORIGINALE'); assert.equal(r.statico, true); assert.equal(r.testo, ''); assert.equal(r.riferimento, '')
   }
 })
-await t('ORIGINALE con testo → sostituisce (statico=false); TRANSITORIA vuota NON e\' statico (nessun output, non il vecchio contenuto)', () => {
+await t('ORIGINALE con testo → sostituisce (statico=false); TRANSITORIA vuota → fail-closed sul template (statico=true, nessun testo)', () => {
   assert.equal(L.risolviBlocco(row(), NOW).statico, false)
   const r = L.risolviBlocco(row({ stato_replicato: 'TRANSITORIA', versione_transitoria: '', versione_originale: '' }), NOW)
-  assert.equal(r.statico, false); assert.equal(r.testo, '')
+  assert.equal(r.statico, true); assert.equal(r.testo, ''); assert.equal(r.motivo_fallback, 'testo_assente_template')
+  const spazi = L.risolviBlocco(row({ stato_replicato: 'TRANSITORIA', versione_transitoria: '  \n ' }), NOW); assert.equal(spazi.statico, true)
+  assert.equal(L.risolviBlocco(row({ stato_replicato: 'TRANSITORIA' }), NOW).statico, false)
 })
 await t('ORIGINALE vuota + replica stale/assente → TRANSITORIA (mai statico = mai il contenuto originale per default)', () => {
   for (const o of [{ stato_replicato: null, stato_replicato_at: null }, { stato_replicato_at: ago(24 * 60 + 1) }]) {
