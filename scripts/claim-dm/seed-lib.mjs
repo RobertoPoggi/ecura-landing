@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const BLOCCHI_CON_TESTO = ['EC-01', 'EC-02', 'EC-03', 'EC-04', 'EC-05', 'EC-06', 'EC-12'];
+export const BLOCCHI_CON_TESTO = ['EC-01', 'EC-02', 'EC-03', 'EC-05', 'EC-06', 'EC-12'];
 export const MOTIVO_SEED = 'Popolamento iniziale da Claim Matrix / snapshot live';
 export const AUTORE_SEED = 'sistema/seed';
 
@@ -28,7 +28,7 @@ const righe = (html, re) => html.split('\n').filter(l => re.test(l));
 /**
  * Regioni dei blocchi nei template: per ogni blocco, il file (nome dello snapshot) e come trovare [inizio, fine) nell'HTML.
  * Le STESSE regioni servono a (1) estrarre la versione ORIGINALE dallo snapshot, (2) inserire i marker nei template
- * (scripts/claim-dm/inserisci-marker.mjs). Mappatura del 22/11: EC-04 = solo pagina confronto, EC-12 = solo guida dispositivi.
+ * (scripts/claim-dm/inserisci-marker.mjs). Mappatura del 22/11: EC-12 = solo guida dispositivi. EC-04 (pagina confronto) ritirato il 30/11: pagina eliminata, nessuna regione.
  * Blocchi non elencati (EC-02: richiami sparsi, EC-06: meta/title multi-riga) => nessuna regione: ORIGINALE vuota e SEGNALATA,
  * il blocco resta inerte (contenuto statico del template). Non si inventa nulla.
  */
@@ -38,7 +38,6 @@ const trovaSezione = (h, apertura) => { const s = sezione(h, apertura); if (!s) 
 export const REGIONI = {
   'EC-01': { file: 'home.html', trova: h => { const i = h.indexOf('<h1>Bracciale Cadute Anziani'); const j = h.indexOf('</p>', h.indexOf('class="lead"', i)); return i >= 0 && j > i ? [i, j + 4] : null; } },
   'EC-03': { file: 'home.html', trova: h => trovaSezione(h, '<section class="mb-5" id="pricingPlan"') },
-  'EC-04': { file: 'confronto-bracciali-anziani.html', trova: trovaMain },
   'EC-05': { file: 'home.html', trova: h => trovaSezione(h, '<section id="recensioni"') },
   'EC-12': { file: 'guida-dispositivi-medici-teleassistenza.html', trova: trovaMain },
 };

@@ -112,39 +112,6 @@
       "updatedAt": "2026-09-22T00:00:00Z"
     },
     {
-      "identifier": "urn:air:ecura.it:pages:confronto-bracciali",
-      "displayName": "Confronto Bracciali Anziani — Tabella Comparativa",
-      "type": "application/ai-catalog+json",
-      "url": "https://www.ecura.it/confronto-bracciali-anziani/",
-      "description": "Confronto dettagliato tra i principali bracciali cadute anziani disponibili in Italia: eCura, Seremy Watch, Beghelli Salvalavita. Caratteristiche tecniche, prezzi, certificazioni e verdict finale.",
-      "tags": ["confronto", "comparazione", "bracciali-anziani", "tabella", "recensioni"],
-      "capabilities": ["comparazione-prodotti", "analisi-caratteristiche-tecniche"],
-      "representativeQueries": [
-        "confronto bracciali cadute anziani Italia",
-        "eCura vs Beghelli bracciale anziani quale scegliere",
-        "migliore bracciale anziani con GPS 2026"
-      ],
-      "version": "1.0",
-      "updatedAt": "2026-10-26T00:00:00Z"
-    },
-    {
-      "identifier": "urn:air:ecura.it:pages:recensioni",
-      "displayName": "Recensioni eCura, Seremy e Beghelli — Opinioni Clienti a Confronto",
-      "type": "application/ai-catalog+json",
-      "url": "https://www.ecura.it/recensioni-ecura-seremy-beghelli/",
-      "description": "Recensioni reali dei clienti eCura (4,9/5 su 847 recensioni verificate) a confronto con Seremy e Beghelli: centrale operativa H24 inclusa, marcatura MDR, come leggere le recensioni senza farsi ingannare.",
-      "tags": ["recensioni", "opinioni", "ecura", "seremy", "beghelli", "confronto", "bracciale-anziani"],
-      "capabilities": ["analisi-recensioni-clienti", "comparazione-prodotti"],
-      "representativeQueries": [
-        "recensioni eCura bracciale anziani",
-        "opinioni clienti eCura",
-        "eCura Seremy Beghelli recensioni",
-        "come leggere le recensioni di un bracciale per anziani"
-      ],
-      "version": "1.0",
-      "updatedAt": "2026-10-24T00:00:00Z"
-    },
-    {
       "identifier": "urn:air:ecura.it:collections:blog",
       "displayName": "Blog eCura — Teleassistenza e Sicurezza Anziani",
       "type": "application/ai-registry+json",

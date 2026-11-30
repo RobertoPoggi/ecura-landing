@@ -5,20 +5,6 @@
 /chi-siamo/  /  301
 /chi-siamo   /  301
 
-# Alias vecchio → pagina corretta (301 per conservare link juice backlink esistenti)
-/comparazione-bracciali-anziani/  /confronto-bracciali-anziani/  301
-/comparazione-bracciali-anziani   /confronto-bracciali-anziani/  301
-
-# Pagina recensioni: ripristinata come pagina statica /recensioni-ecura-seremy-beghelli/ (NON e' un articolo del blog).
-# /blog/sidly-care-recensioni-clienti-ecura/ e /blog/recensioni-ecura-opinioni-clienti-2026/ -> 301 alla nuova pagina
-# (redirect in functions/blog/[slug].js, SLUG_REDIRECTS: la Function risponde prima di _redirects).
-
-# Seremy recensioni: l'articolo vive sotto /blog/ (servito da D1). Le varianti senza /blog/ e con suffisso .it
-# finivano nel fallback della home con 200 (soft 404) -> 301 alla pagina corretta.
-/seremy-recensioni-2026.it  /blog/seremy-recensioni-2026/  301
-/seremy-recensioni-2026/  /blog/seremy-recensioni-2026/  301
-/seremy-recensioni-2026  /blog/seremy-recensioni-2026/  301
-
 # Documento interno strategia SEO — noindex, reindirizza a homepage
 # Elimina confusione GSC "alternativa con canonical" causata da noindex+canonical
 /strategia-seo-link-building/  /  301

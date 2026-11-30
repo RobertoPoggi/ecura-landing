@@ -67,7 +67,6 @@ Formato: **16:9 — 1376×768px — JPEG**
 | `cadute-anziani.jpg` | Cadute anziani in casa: statistiche e prevenzione |
 | `centrale-operativa-h24.jpg` | Centrale Operativa H24: come funziona |
 | `dispositivo-medico-iia.jpg` | Dispositivo Medico Classe IIA: cosa significa |
-| `ecura-vs-seremy.jpg` | eCura vs Seremy 2026: confronto |
 | `gps-indoor-anziani.jpg` | GPS anziani indoor: come funziona |
 | `guida-bracciali-cadute.jpg` | Guida bracciali cadute anziani 2026 |
 | `prevenzione-cadute.jpg` | Prevenzione cadute: 10 consigli pratici |

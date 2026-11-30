@@ -18,7 +18,7 @@ const mappa = JSON.parse(fs.readFileSync('functions/_lib/claim-blocchi.json', 'u
 const REG = /<!--claim:(EC-\d{2})-->([\s\S]*?)<!--\/claim:\1-->/g
 const regioniTemplate = {}
 for (const p of Object.keys(PAGINE)) for (const m of leggi(p).matchAll(REG)) regioniTemplate[m[1]] = m[2]
-const MAPPATI = ['EC-01', 'EC-03', 'EC-04', 'EC-05', 'EC-12']
+const MAPPATI = ['EC-01', 'EC-03', 'EC-05', 'EC-12']
 const TRANS = Object.fromEntries(BLOCCHI_CON_TESTO.map(id => [id, id === 'EC-03' ? '<p>TRANS-PREZZI</p>' : id === 'EC-01' ? 'Titolo transitorio.\n\nSottotitolo transitorio.' : `<p>TRANS-${id}</p>`]))
 const sintetico = { blocchi: BLOCCHI_CON_TESTO.map(id => ({ block_id: id, versione_transitoria: TRANS[id], versione_autorizzata: null })) }
 
@@ -47,7 +47,7 @@ await t('1. primo giro: D1 diventa il contenuto REALE del template (sovrascrive 
   assert.equal(e['EC-02'], 'non_mappato'); assert.equal(e['EC-06'], 'non_mappato')
   const b1 = r.blocchi.find(b => b.block_id === 'EC-01')
   assert.equal(b1.byte_dopo, Buffer.byteLength(regioniTemplate['EC-01'])); assert.ok(b1.byte_prima > 0 && b1.byte_prima !== b1.byte_dopo)
-  assert.ok(r.pagine.includes('/') && r.pagine.includes('/confronto-bracciali-anziani/') && r.pagine.includes('/guida-dispositivi-medici-teleassistenza/'))
+  assert.ok(r.pagine.includes('/') && r.pagine.includes('/guida-dispositivi-medici-teleassistenza/') && !r.pagine.includes('/confronto-bracciali-anziani/'))
   // gia' uguale al template -> 'invariato' fin dal primo giro
   const db2 = await dbCon({ orig: regioniTemplate })
   const r2 = await C.catturaOriginale(db2, leggiPagina, { now: NOW })
@@ -68,17 +68,17 @@ await t('2. secondo giro senza modifiche: tutti invariato, ZERO nuove revisioni,
 
 await t('3. template modificato: la cattura aggiorna D1, registra la revisione (autore/motivo/tipo) e marca il purge', async () => {
   const db = await dbCon({ orig: regioniTemplate })
-  const modificata = async p => (p === '/confronto-bracciali-anziani/' ? leggi(p).replace('<!--/claim:EC-04-->', '<p>RIGA NUOVA NEL TEMPLATE</p><!--/claim:EC-04-->') : leggi(p))
+  const modificata = async p => (p === '/guida-dispositivi-medici-teleassistenza/' ? leggi(p).replace('<!--/claim:EC-12-->', '<p>RIGA NUOVA NEL TEMPLATE</p><!--/claim:EC-12-->') : leggi(p))
   const prima = await nRev(db)
   const r = await C.catturaOriginale(db, modificata, { now: NOW })
-  assert.equal(esiti(r)['EC-04'], 'aggiornato'); for (const id of MAPPATI.filter(x => x !== 'EC-04')) assert.equal(esiti(r)[id], 'invariato', id)
-  assert.ok((await orig(db, 'EC-04')).endsWith('<p>RIGA NUOVA NEL TEMPLATE</p>'))
+  assert.equal(esiti(r)['EC-12'], 'aggiornato'); for (const id of MAPPATI.filter(x => x !== 'EC-12')) assert.equal(esiti(r)[id], 'invariato', id)
+  assert.ok((await orig(db, 'EC-12')).endsWith('<p>RIGA NUOVA NEL TEMPLATE</p>'))
   assert.equal(await nRev(db), prima + 1)
   const rev = await db.prepare("SELECT * FROM claim_blocks_revisions WHERE tipo = 'sync_originale'").first()
-  assert.equal(rev.block_id, 'EC-04'); assert.equal(rev.campo, 'versione_originale'); assert.equal(rev.autore, 'sistema/sync-originale')
+  assert.equal(rev.block_id, 'EC-12'); assert.equal(rev.campo, 'versione_originale'); assert.equal(rev.autore, 'sistema/sync-originale')
   assert.equal(rev.motivo, 'Sincronizzazione ORIGINALE dal sito (primo giro o template modificato)')
-  assert.equal(rev.testo_precedente, regioniTemplate['EC-04']); assert.ok(rev.testo_nuovo.includes('RIGA NUOVA'))
-  assert.deepEqual(r.pagine, ['/confronto-bracciali-anziani/'])
+  assert.equal(rev.testo_precedente, regioniTemplate['EC-12']); assert.ok(rev.testo_nuovo.includes('RIGA NUOVA'))
+  assert.deepEqual(r.pagine, ['/guida-dispositivi-medici-teleassistenza/'])
   // endpoint: purge non configurato -> purge_pending acceso (mai passare inosservato)
   const db2 = await dbCon({ orig: regioniTemplate })
   const assetMod = { fetch: async req => new Response(await modificata(new URL(req.url).pathname), { status: 200 }) }

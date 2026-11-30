@@ -13,10 +13,8 @@
         "/",
         "/bracciale-anziani-detraibile/",
         "/come-funziona-bracciale-ecura/",
-        "/confronto-bracciali-anziani/",
         "/guida-cadute-anziani/",
         "/guida-dispositivi-medici-teleassistenza/",
-        "/recensioni-ecura-seremy-beghelli/",
         "/statistiche-cadute-anziani-italia/"
       ]
     },
@@ -26,23 +24,15 @@
         "/",
         "/bracciale-anziani-detraibile/",
         "/come-funziona-bracciale-ecura/",
-        "/confronto-bracciali-anziani/",
         "/guida-cadute-anziani/",
         "/guida-dispositivi-medici-teleassistenza/",
         "/partner/"
       ]
     },
-    "EC-04": {
-      "titolo": "Confronti nominativi (Seremy, Beghelli)",
-      "pagine": [
-        "/confronto-bracciali-anziani/"
-      ]
-    },
     "EC-05": {
       "titolo": "Testimonial e valutazioni a stelle",
       "pagine": [
-        "/",
-        "/recensioni-ecura-seremy-beghelli/"
+        "/"
       ]
     },
     "EC-06": {
@@ -51,12 +41,10 @@
         "/",
         "/bracciale-anziani-detraibile/",
         "/come-funziona-bracciale-ecura/",
-        "/confronto-bracciali-anziani/",
         "/guida-cadute-anziani/",
         "/guida-dispositivi-medici-teleassistenza/",
         "/partner/",
         "/privacy-policy/",
-        "/recensioni-ecura-seremy-beghelli/",
         "/statistiche-cadute-anziani-italia/"
       ]
     },

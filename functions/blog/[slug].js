@@ -4,19 +4,14 @@
  * dal pannello admin si riflettono immediatamente sul sito pubblico.
  */
 
-// Articoli rimossi/spostati: vecchio slug -> percorso di destinazione (301 permanente,
-// conserva posizionamento e backlink). Controllato prima della query a D1.
-const SLUG_REDIRECTS = {
-  // pagina recensioni: non e' piu' un articolo del blog, vive in /recensioni-ecura-seremy-beghelli/
-  'sidly-care-recensioni-clienti-ecura': '/recensioni-ecura-seremy-beghelli/',
-  'recensioni-ecura-opinioni-clienti-2026': '/recensioni-ecura-seremy-beghelli/',
-};
-
 // Articoli ritirati definitivamente: rispondono HTTP 410 (Gone), senza redirect ne' link
 // verso altri contenuti. Il controllo avviene prima di qualsiasi altra logica (D1, asset statici),
 // anche per le varianti /<slug>/index.html e /<slug>.html.
 const GONE_SLUGS = new Set([
   'ecura-vs-seremy-confronto-2026',
+  'sidly-care-recensioni-clienti-ecura',
+  'recensioni-ecura-opinioni-clienti-2026',
+  'seremy-recensioni-2026',
 ]);
 
 function isGoneSlug(slug) {
@@ -49,11 +44,6 @@ export async function onRequest({ request, env, params }) {
   if (!slug) return passThrough(request, env);
 
   if (isGoneSlug(slug)) return goneResponse();
-
-  if (SLUG_REDIRECTS[slug]) {
-    const url = new URL(request.url);
-    return Response.redirect(`${url.origin}${SLUG_REDIRECTS[slug]}`, 301);
-  }
 
   // File statici nella cartella /blog/ → pass-through diretto al file
   // (feed.xml e altri file non-HTML non sono slug di articoli D1)
@@ -613,7 +603,6 @@ ${relatedSection}
         <ul style="list-style:none;padding:0;font-size:.85rem;">
           <li><a href="/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Home</a></li>
           <li><a href="/blog/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Blog eCura</a></li>
-          <li><a href="/confronto-bracciali-anziani/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Confronto bracciali anziani</a></li>
           <li><a href="/bracciale-anziani-detraibile/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Bracciale anziani detraibile</a></li>
           <li><a href="/#faqAccordion" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">FAQ</a></li>
           <li style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)"><span style="font-size:.75rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em">Guide complete</span></li>

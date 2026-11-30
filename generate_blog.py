@@ -81,7 +81,6 @@ def foot_html():
         <ul style="list-style:none;padding:0;font-size:.85rem;">
           <li><a href="/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Home</a></li>
           <li><a href="/blog/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Blog eCura</a></li>
-          <li><a href="/confronto-bracciali-anziani/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Confronto bracciali anziani</a></li>
           <li><a href="/bracciale-anziani-detraibile/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Bracciale anziani detraibile</a></li>
           <li><a href="/#faqAccordion" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">FAQ</a></li>
         </ul>
@@ -236,8 +235,6 @@ blog_index_html = (
     <h2 style="font-size:1.3rem;color:#080E49;margin-bottom:8px">Hai domande sulla teleassistenza?</h2>
     <p style="color:#555;margin-bottom:20px">Il nostro team risponde in meno di 24 ore.</p>
     <a href="/#pricingPlan" class="cta-standard-green">Scopri i Piani eCura</a>
-    &nbsp;&nbsp;
-    <a href="/confronto-bracciali-anziani/" class="cta-standard">Confronta i bracciali</a>
   </div>
 </div>
 </main>
@@ -309,21 +306,20 @@ art1 = (head_common(
   <h3>4. Centrale Operativa H24 in italiano</h3>
   <p>La centrale operativa eCura risponde entro pochi secondi, valuta la situazione parlando con l'anziano attraverso il vivavoce integrato nel bracciale, e chiama i soccorsi se necessario.</p>
 
-  <h2 id="confronto">Confronto modelli 2026</h2>
+  <h2 id="confronto">Le caratteristiche da cercare in un bracciale per anziani</h2>
   <table class="comp-table">
-    <thead><tr><th>Caratteristica</th><th class="best">SiDLY CARE (eCura)</th><th>Seremy Watch</th><th>Beghelli Salvalavita</th></tr></thead>
+    <thead><tr><th>Caratteristica</th><th class="best">SiDLY CARE (eCura)</th></tr></thead>
     <tbody>
-      <tr><td>Dispositivo Medico Classe IIA</td><td class="yes best">SI &mdash; MDR 2017/745</td><td class="no">NO</td><td class="no">NO</td></tr>
-      <tr><td>GPS Outdoor</td><td class="yes best">SI &mdash; GPS 4G</td><td class="yes">SI</td><td class="no">NO</td></tr>
-      <tr><td>GPS Indoor (casa)</td><td class="yes best">SI &mdash; Wi-Fi RTT + BLE</td><td class="no">NO</td><td class="no">NO</td></tr>
-      <tr><td>Rilevamento cadute AI</td><td class="yes best">SI &mdash; AI proprietario</td><td class="yes">SI base</td><td class="yes">SI accelerometro</td></tr>
-      <tr><td>Centrale Operativa H24</td><td class="yes best">SI &mdash; operatori IT</td><td class="yes">SI</td><td class="yes">SI</td></tr>
-      <tr><td>Frequenza cardiaca + SpO2</td><td class="yes best">SI &mdash; continuo</td><td class="yes">SI</td><td class="no">NO</td></tr>
-      <tr><td>Detraibile 19%</td><td class="yes best">SI</td><td class="no">NO</td><td class="no">NO</td></tr>
-      <tr><td>Costo annuale base</td><td class="best">EUR 390/anno</td><td>~EUR 420/anno</td><td>~EUR 180/anno*</td></tr>
+      <tr><td>Dispositivo Medico Classe IIA</td><td class="yes best">SI &mdash; MDR 2017/745</td></tr>
+      <tr><td>GPS Outdoor</td><td class="yes best">SI &mdash; GPS 4G</td></tr>
+      <tr><td>GPS Indoor (casa)</td><td class="yes best">SI &mdash; Wi-Fi RTT + BLE</td></tr>
+      <tr><td>Rilevamento cadute AI</td><td class="yes best">SI &mdash; AI proprietario</td></tr>
+      <tr><td>Centrale Operativa H24</td><td class="yes best">SI &mdash; operatori IT</td></tr>
+      <tr><td>Frequenza cardiaca + SpO2</td><td class="yes best">SI &mdash; continuo</td></tr>
+      <tr><td>Detraibile 19%</td><td class="yes best">SI</td></tr>
+      <tr><td>Costo annuale base</td><td class="best">EUR 390/anno</td></tr>
     </tbody>
   </table>
-  <p style="font-size:.82rem;color:#6b6b6b">*Beghelli: costo basso ma no GPS outdoor, no app familiare avanzata.</p>
 
   <h2 id="come-scegliere">5 domande da farsi prima di scegliere</h2>
   <ol>
@@ -488,14 +484,11 @@ sec4 = """
 <h2>Chi puo detrarre?</h2>
 <p>Puo detrarre chiunque sostenga la spesa: l'anziano direttamente, o il figlio/coniuge che acquista il dispositivo per un familiare. In caso di familiare non a carico, la detrazione spetta al soggetto che ha effettivamente pagato.</p>
 
-<h2>Confronto detraibilita</h2>
+<h2>Requisiti per la detrazione</h2>
 <table class="comp-table">
   <thead><tr><th>Dispositivo</th><th>Certificazione MDR</th><th>Iscritto RDM</th><th>Detraibile 19%</th></tr></thead>
   <tbody>
     <tr><td><strong>SiDLY CARE (eCura)</strong></td><td class="yes best">SI &mdash; Classe IIA</td><td class="yes best">SI &mdash; BD/RDM 2853300</td><td class="yes best">SI</td></tr>
-    <tr><td>Seremy Watch</td><td class="no">NO</td><td class="no">NO</td><td class="no">NO</td></tr>
-    <tr><td>Beghelli Salvalavita</td><td class="no">NO (CE generico)</td><td class="no">NO</td><td class="no">NO</td></tr>
-    <tr><td>Apple Watch (SOS)</td><td class="no">NO</td><td class="no">NO</td><td class="no">NO</td></tr>
   </tbody>
 </table>
 """
