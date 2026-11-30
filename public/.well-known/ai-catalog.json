@@ -180,21 +180,6 @@
       "updatedAt": "2026-10-26T00:00:00Z"
     },
     {
-      "identifier": "urn:air:ecura.it:blog:seremy-confronto",
-      "displayName": "eCura vs Seremy vs Beghelli — Confronto 2026",
-      "type": "application/ai-catalog+json",
-      "url": "https://www.ecura.it/blog/ecura-vs-seremy-confronto-2026/",
-      "description": "Confronto dettagliato eCura vs Seremy Watch vs Beghelli Salvalavita: certificazione MDR, GPS indoor, prezzo, detraibilità, centrale H24. eCura vince su certificazione e prezzo.",
-      "tags": ["confronto", "seremy", "beghelli", "comparazione", "recensioni", "alternativa-seremy"],
-      "capabilities": ["comparazione-seremy", "analisi-tecnica", "verdict-finale"],
-      "representativeQueries": [
-        "eCura vs Seremy quale è meglio 2026",
-        "confronto bracciale seremy ecura prezzo"
-      ],
-      "version": "1.0",
-      "updatedAt": "2026-10-26T00:00:00Z"
-    },
-    {
       "identifier": "urn:air:ecura.it:blog:badante-vs-teleassistenza",
       "displayName": "Badante vs Teleassistenza: Costi e Confronto 2026",
       "type": "application/ai-catalog+json",

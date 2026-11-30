@@ -12,11 +12,43 @@ const SLUG_REDIRECTS = {
   'recensioni-ecura-opinioni-clienti-2026': '/recensioni-ecura-seremy-beghelli/',
 };
 
+// Articoli ritirati definitivamente: rispondono HTTP 410 (Gone), senza redirect ne' link
+// verso altri contenuti. Il controllo avviene prima di qualsiasi altra logica (D1, asset statici),
+// anche per le varianti /<slug>/index.html e /<slug>.html.
+const GONE_SLUGS = new Set([
+  'ecura-vs-seremy-confronto-2026',
+]);
+
+function isGoneSlug(slug) {
+  const base = slug.replace(/\/index\.html?$/i, '').replace(/\.html?$/i, '');
+  return GONE_SLUGS.has(base.toLowerCase());
+}
+
+function goneResponse() {
+  const body = '<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="robots" content="noindex,nofollow,noarchive">' +
+    '<title>Contenuto non più disponibile - eCura</title></head>' +
+    '<body style="font-family:system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px;color:#333">' +
+    '<h1 style="font-size:1.4rem">Contenuto non più disponibile</h1>' +
+    '<p>La pagina richiesta è stata rimossa in modo permanente.</p></body></html>';
+  return new Response(body, {
+    status: 410,
+    headers: {
+      'Content-Type': 'text/html;charset=UTF-8',
+      'X-Robots-Tag': 'noindex, nofollow, noarchive',
+      'Cache-Control': 'public, max-age=300',
+    },
+  });
+}
+
 export async function onRequest({ request, env, params }) {
   const db = env.DB;
 
   const slug = (params.slug || '').replace(/\/+$/, '');
   if (!slug) return passThrough(request, env);
+
+  if (isGoneSlug(slug)) return goneResponse();
 
   if (SLUG_REDIRECTS[slug]) {
     const url = new URL(request.url);

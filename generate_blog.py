@@ -173,7 +173,6 @@ def article_cta():
 blog_articles_meta = [
     {"slug":"guida-bracciale-cadute-anziani-2026","title":"Guida ai Bracciali Cadute Anziani 2026: come scegliere il migliore","excerpt":"GPS, SOS automatico, Classe IIA: tutto per scegliere il dispositivo giusto.","tag":"Guida","date":"15 gen 2026"},
     {"slug":"teleassistenza-anziani-come-funziona-costi","title":"Teleassistenza Anziani: come funziona e quanto costa nel 2026","excerpt":"Scopri cos'e la teleassistenza, come funziona la centrale H24 e i costi reali.","tag":"Informazione","date":"18 gen 2026"},
-    {"slug":"ecura-vs-seremy-confronto-2026","title":"eCura vs Seremy 2026: quale scegliere per i tuoi genitori?","excerpt":"Confronto dettagliato: certificazioni, funzioni, costo annuale e assistenza.","tag":"Confronto","date":"20 gen 2026"},
     {"slug":"bracciale-anziani-detraibile-19-percento","title":"Bracciale Anziani Detraibile al 19%: guida completa 2026","excerpt":"Come detrarre il bracciale eCura (dispositivo medico Classe IIA) al 19%.","tag":"Fiscale","date":"22 gen 2026"},
     {"slug":"cadute-casa-anziani-statistiche-prevenzione","title":"Cadute Anziani in Casa: statistiche, rischi e come prevenirle","excerpt":"In Italia 1 anziano su 3 cade ogni anno. Dati, rischi e tecnologie preventive.","tag":"Prevenzione","date":"25 gen 2026"},
     {"slug":"dispositivo-medico-classe-iia-anziani","title":"Dispositivo Medico Classe IIA: cosa significa davvero","excerpt":"La certificazione MDR 2017/745 non e un marchio. Scopri cosa garantisce.","tag":"Certificazioni","date":"28 gen 2026"},
@@ -260,7 +259,6 @@ jld1 = article_jsonld("Guida ai Bracciali Cadute Anziani 2026: come scegliere il
 
 related1 = [
     {"url":"/blog/teleassistenza-anziani-come-funziona-costi/","title":"Teleassistenza: come funziona e quanto costa","excerpt":"Centrale H24, costi reali e come dedurli fiscalmente.","tag":"Informazione"},
-    {"url":"/blog/ecura-vs-seremy-confronto-2026/","title":"eCura vs Seremy: confronto completo 2026","excerpt":"Certificazioni, funzioni, prezzo: chi vince?","tag":"Confronto"},
     {"url":"/bracciale-anziani-detraibile/","title":"Bracciale detraibile al 19%: guida fiscale","excerpt":"Come detrarre il bracciale eCura in dichiarazione.","tag":"Fiscale"},
 ]
 
@@ -461,67 +459,6 @@ with open(BASE + "/blog/teleassistenza-anziani-come-funziona-costi/index.html","
 print("OK teleassistenza-anziani-come-funziona-costi")
 
 # ═══════════════════════════════════════════════════════════════════════
-# ARTICLE 3 — eCura vs Seremy
-# ═══════════════════════════════════════════════════════════════════════
-
-sec3 = """
-<h2>Chi e Seremy?</h2>
-<p>Seremy e un'azienda italiana attiva dal 2019 nel mercato della teleassistenza per anziani. Ha costruito una forte presenza online grazie a oltre 80 articoli di blog su keyword long-tail, partnership con Trustpilot e Amazon. Il prodotto principale e Seremy Watch, un orologio GPS con pulsante SOS e centrale operativa H24.</p>
-
-<h2>Chi e eCura?</h2>
-<p>eCura e il servizio di teleassistenza di Medica GB Srl (Milano), basato sul <strong>SiDLY CARE</strong>: unico bracciale cadute in Italia certificato dispositivo medico Classe IIA ai sensi del Regolamento UE MDR 2017/745. Il SiDLY CARE e validato clinicamente, detraibile al 19% e monitora parametri vitali in modo continuo.</p>
-
-<h2>Confronto tecnico dettagliato</h2>
-<table class="comp-table">
-  <thead><tr><th>Caratteristica</th><th class="best">eCura (SiDLY CARE)</th><th>Seremy Watch</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Certificazione dispositivo medico</strong></td><td class="yes best">SI &mdash; Classe IIA MDR 2017/745</td><td class="no">NO &mdash; non certificato MDR</td></tr>
-    <tr><td>Iscrizione Repertorio Min. Salute</td><td class="yes best">SI &mdash; BD/RDM 2853300</td><td class="no">NO</td></tr>
-    <tr><td>GPS Outdoor</td><td class="yes best">SI &mdash; GPS + 4G LTE</td><td class="yes">SI &mdash; GPS + 4G</td></tr>
-    <tr><td>GPS Indoor (casa)</td><td class="yes best">SI &mdash; Wi-Fi RTT + BLE</td><td class="no">NO</td></tr>
-    <tr><td>Rilevamento cadute AI</td><td class="yes best">SI &mdash; AI proprietario</td><td class="yes">SI &mdash; algoritmo base</td></tr>
-    <tr><td>Frequenza cardiaca continua</td><td class="yes best">SI &mdash; 24/7</td><td class="yes">SI su richiesta</td></tr>
-    <tr><td>SpO2 (saturazione ossigeno)</td><td class="yes best">SI</td><td class="no">NO</td></tr>
-    <tr><td>Vivavoce bidirezionale</td><td class="yes best">SI</td><td class="yes">SI</td></tr>
-    <tr><td>Detraibile 19%</td><td class="yes best">SI &mdash; spesa sanitaria</td><td class="no">NO</td></tr>
-    <tr><td>Piano base annuale</td><td class="best">EUR 390/anno</td><td>~EUR 420/anno</td></tr>
-    <tr><td>Garanzia</td><td class="best">24 mesi (dispositivo medico)</td><td>12 mesi</td></tr>
-  </tbody>
-</table>
-
-<h2>Dove Seremy e piu forte</h2>
-<p>Seremy ha un vantaggio competitivo reale sulla <strong>presenza organica su Google</strong>. Con 80+ articoli pubblicati dal 2019, posiziona su decine di keyword long-tail. Tuttavia, questo non riflette una superiorita di prodotto: e il risultato di una strategia di content marketing avviata anni prima.</p>
-
-<h2>Quando scegliere eCura</h2>
-<ul>
-  <li>L'anziano vive solo o ha gia avuto cadute</li>
-  <li>Volete la certificazione medica verificabile (MDR)</li>
-  <li>Volete detrarre il costo nella dichiarazione dei redditi</li>
-  <li>Avete bisogno di localizzazione anche in casa</li>
-  <li>Il monitoraggio HR/SpO2 e una priorita</li>
-</ul>
-"""
-
-rel3 = [
-    {"url":"/confronto-bracciali-anziani/","title":"Confronto completo bracciali anziani 2026","excerpt":"eCura vs Seremy vs Beghelli: tabella completa.","tag":"Confronto"},
-    {"url":"/blog/guida-bracciale-cadute-anziani-2026/","title":"Guida bracciali cadute anziani 2026","excerpt":"Come scegliere il bracciale giusto.","tag":"Guida"},
-    {"url":"/blog/dispositivo-medico-classe-iia-anziani/","title":"Dispositivo Medico Classe IIA","excerpt":"Cosa garantisce la certificazione MDR.","tag":"Certificazioni"},
-]
-
-html3 = build_article("ecura-vs-seremy-confronto-2026",
-    "eCura vs Seremy 2026: quale scegliere per i tuoi genitori?",
-    "Confronto","20 gennaio 2026",
-    "Confronto completo eCura (SiDLY CARE) vs Seremy: certificazioni MDR, GPS, costi, assistenza. Chi vince nel 2026?",
-    "https://www.ecura.it/blog/ecura-vs-seremy-confronto-2026/",
-    "2026-01-20",
-    "eCura vince su certificazione medica (Classe IIA MDR), GPS indoor, detraibilita fiscale e monitoraggio vitale continuo. Seremy e competitivo sulla brand awareness. Per sicurezza clinicamente validata: eCura.",
-    sec3, rel3)
-
-with open(BASE + "/blog/ecura-vs-seremy-confronto-2026/index.html","w",encoding="utf-8") as f:
-    f.write(html3)
-print("OK ecura-vs-seremy-confronto-2026")
-
-# ═══════════════════════════════════════════════════════════════════════
 # ARTICLE 4 — Detraibile 19%
 # ═══════════════════════════════════════════════════════════════════════
 
@@ -632,7 +569,6 @@ articles = [
     "related":[
       {"url":"/blog/guida-bracciale-cadute-anziani-2026/","title":"Guida bracciali cadute anziani 2026","excerpt":"Dispositivi medici vs consumer a confronto.","tag":"Guida"},
       {"url":"/blog/bracciale-anziani-detraibile-19-percento/","title":"Detraibile al 19%: guida completa","excerpt":"Solo i dispositivi MDR sono detraibili.","tag":"Fiscale"},
-      {"url":"/blog/ecura-vs-seremy-confronto-2026/","title":"eCura vs Seremy: la certificazione fa la differenza","excerpt":"Confronto completo: chi ha la certificazione MDR?","tag":"Confronto"},
     ]
   },
   {
@@ -703,7 +639,6 @@ articles = [
     ],
     "related":[
       {"url":"/blog/guida-bracciale-cadute-anziani-2026/","title":"Guida bracciali cadute anziani 2026","excerpt":"Come scegliere il bracciale giusto.","tag":"Guida"},
-      {"url":"/blog/ecura-vs-seremy-confronto-2026/","title":"eCura vs Seremy: confronto completo","excerpt":"Quale scegliere per i tuoi genitori?","tag":"Confronto"},
       {"url":"/blog/centrale-operativa-h24-teleassistenza/","title":"Centrale Operativa H24","excerpt":"Come funziona il servizio di telesoccorso eCura.","tag":"Servizio"},
     ]
   },
