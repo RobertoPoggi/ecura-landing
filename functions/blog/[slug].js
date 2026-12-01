@@ -251,10 +251,8 @@ function renderArticle(a) {
     ['teleassistenza anziani', 'Teleassistenza per anziani'],
     ['bracciale', 'Bracciale cadute anziani'],
     ['rilevamento cadute', 'Rilevamento automatico cadute'],
-    ['classe iia', 'Dispositivo medico Classe IIA'],
     ['centrale operativa', 'Centrale operativa H24'],
     ['gps', 'Localizzazione GPS indoor/outdoor'],
-    ['detraibil', 'Detrazione IRPEF 19% dispositivi medici'],
     ['badante', 'Assistenza domiciliare anziani']
   ];
   const mentions = topicMap.filter(([k]) => plain.includes(k)).map(([, n]) => ({ '@type': 'Thing', 'name': n }));
@@ -315,10 +313,10 @@ function renderArticle(a) {
     <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;
          letter-spacing:.06em;color:#057A74;margin-bottom:4px">Bracciale eCura</div>
     <div style="font-weight:700;font-size:1rem;color:#080E49;margin-bottom:6px;line-height:1.3">
-      Proteggi i tuoi cari con il dispositivo medico certificato Classe IIA
+      Proteggi i tuoi cari con il servizio eCura
     </div>
     <div style="font-size:.85rem;color:#444;line-height:1.5;margin-bottom:14px">
-      GPS indoor/outdoor &middot; SOS automatico &middot; Centrale H24 &middot; Da &euro;390/anno &middot; Detraibile al 19%
+      GPS indoor/outdoor &middot; SOS automatico &middot; Centrale H24 &middot; Da &euro;390/anno
     </div>
     <a href="https://www.ecura.it/#contattaci"
        style="display:inline-block;background:#057A74;color:#fff;text-decoration:none;
@@ -408,7 +406,7 @@ ${JSON.stringify({
       ],
       "mentions": mentions,
       "citation": citations.length ? citations : undefined,
-      "keywords": "teleassistenza anziani, bracciale cadute anziani, rilevamento cadute, dispositivo medico Classe IIA",
+      "keywords": "teleassistenza anziani, bracciale cadute anziani, rilevamento cadute",
       "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["h1", ".article-body > p:first-of-type", ".callout"] },
       "hasPart": faqNode ? { "@id": faqNode['@id'] } : undefined,
       "publisher": {
@@ -570,7 +568,7 @@ ${videoSchemaBlock ? `<script type="application/ld+json">${videoSchemaBlock}</sc
   </div>
   <div class="article-cta">
     <h3>Proteggi i tuoi cari con eCura</h3>
-    <p>Dispositivo medico certificato Classe IIA. GPS indoor+outdoor. Centrale operativa H24. Detraibile al 19%.</p>
+    <p>GPS indoor+outdoor. Centrale operativa H24.</p>
     <a href="/#pricingPlan">Scopri i Piani eCura &rarr;</a>
   </div>
   <!-- E-E-A-T: sezione autore -->
@@ -595,7 +593,7 @@ ${relatedSection}
     <div class="row gy-3">
       <div class="col-md-4">
         <img src="/img/logo-ecura-trasp-w.png" alt="eCura logo" width="100" height="33" loading="lazy">
-        <p style="font-size:.85rem;color:rgba(255,255,255,.7);margin-top:12px">Bracciale cadute anziani con GPS e teleassistenza H24.<br>Dispositivo medico certificato Classe IIA.</p>
+        <p style="font-size:.85rem;color:rgba(255,255,255,.7);margin-top:12px">Bracciale cadute anziani con GPS e teleassistenza H24.</p>
       </div>
       <div class="col-md-4">
         <h3 style="font-size:.95rem;color:#fff;margin-bottom:12px">Pagine utili</h3>
@@ -620,7 +618,7 @@ ${relatedSection}
     <hr style="border-color:rgba(255,255,255,.15);margin:28px 0 16px">
     <p style="font-size:.78rem;color:rgba(255,255,255,.5);text-align:center;margin:0">
       &copy; 2026 Medica GB Srl &mdash; P.IVA 12435130963 &mdash; Tutti i diritti riservati.<br>
-      eCura &egrave; un dispositivo medico Classe IIA ai sensi del Regolamento UE MDR 2017/745.<br>
+      Servizio di teleassistenza per anziani &middot; Centrale Operativa H24.<br>
       <a href="/privacy-policy/" style="color:inherit;text-decoration:underline">Privacy Policy</a> &middot; <a href="#" data-ecura-cookie-prefs style="color:inherit;text-decoration:underline">Preferenze cookie</a>
     </p>
   </div>
