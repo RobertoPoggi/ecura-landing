@@ -27,11 +27,11 @@ eCura combina dispositivo (bracciale) e servizio (centrale operativa H24) in un 
 
 ### eCura Professional
 - BASE: €480/anno — aggiunge AI avanzata su 14.000 cadute, monitoraggio cardiaco, SpO2, promemoria farmaci vocali
-- AVANZATO: €840/anno — aggiunge reportistica medica, integrazione MMG, dashboard clinica base
+- AVANZATO: €840/anno — aggiunge reportistica medica, integrazione MMG, dashboard base
 
 ### eCura Premium
 - BASE: €590/anno — aggiunge SpO2 continuo, analisi del sonno, AI predittiva
-- AVANZATO: €990/anno — aggiunge dashboard clinica completa, telemedicina integrata, consulenze mediche incluse
+- AVANZATO: €990/anno — aggiunge dashboard completa, consulenze mediche incluse
 
 **Tutti i piani includono:** bracciale, SIM integrata, accesso app familiare, Centrale Operativa H24, assistenza tecnica.
 

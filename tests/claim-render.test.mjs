@@ -159,7 +159,7 @@ await t('ORIGINALE seedata dallo SNAPSHOT LIVE (senza email_off) → pagina iden
   // 30/11: EC-03 (FAQ in home) e' stato modificato di proposito rispetto allo snapshot 22/11
   // (rimozione dei contenuti comparativi): per questo blocco la ORIGINALE attesa e' la regione del template corrente (senza email_off,
   // come lo snapshot); per tutti gli altri blocchi resta la ORIGINALE estratta dallo snapshot, che deve ricostruire la pagina identica.
-  const MODIFICATI_30_11 = ['EC-03']
+  const MODIFICATI_30_11 = ['EC-01', 'EC-03', 'EC-05'] // 01/12: ripulite anche le regioni EC-01 (hero) ed EC-05 (testimonial)
   for (const id of MODIFICATI_30_11) assert.notEqual(senzaEO(snap[id]), senzaEO(originali[id]), `${id}: lo snapshot 22/11 non coincide piu' col template (modifica del 30/11)`)
   const orig = { ...snap }; for (const id of MODIFICATI_30_11) orig[id] = originali[id].replace(/<!--\/?email_off-->/g, '')
   const db = await dbCon('ORIGINALE', { orig })

@@ -80,7 +80,7 @@
       "displayName": "Blog eCura — Teleassistenza e Sicurezza Anziani",
       "type": "application/ai-registry+json",
       "url": "https://www.ecura.it/blog/",
-      "description": "Raccolta di articoli informativi su teleassistenza anziani, sicurezza domestica, dispositivi medici, prevenzione cadute, detrazioni fiscali e confronti tra prodotti.",
+      "description": "Raccolta di articoli informativi su teleassistenza anziani, sicurezza domestica, prevenzione cadute e confronti tra prodotti.",
       "tags": ["blog", "articoli", "teleassistenza", "anziani", "sicurezza", "guide"],
       "capabilities": ["contenuti-informativi", "guide-teleassistenza", "articoli-prevenzione-cadute"],
       "representativeQueries": [
@@ -98,14 +98,14 @@
       "type": "application/ai-catalog+json",
       "url": "https://www.ecura.it/blog/guida-bracciale-cadute-anziani-2026/",
       "description": "Guida completa 2026 alla scelta del bracciale cadute anziani: criteri di valutazione (GPS, centrale H24, autonomia batteria, prezzo), confronto prodotti, FAQ.",
-      "tags": ["guida", "scegliere", "bracciale-cadute", "2026", "gps", "certificazione"],
+      "tags": ["guida", "scegliere", "bracciale-cadute", "2026", "gps", "qualita"],
       "capabilities": ["guida-acquisto", "criteri-selezione", "confronto-prodotti"],
       "representativeQueries": [
         "come scegliere bracciale cadute anziani 2026",
         "guida migliore bracciale anziani con GPS",
         "bracciale anziani quale comprare 2026",
         "criteri scelta dispositivo teleassistenza anziani",
-        "differenza bracciali anziani certificati e non"
+        "differenza tra bracciali per anziani"
       ],
       "version": "1.0",
       "updatedAt": "2026-10-26T00:00:00Z"
@@ -151,7 +151,7 @@
       "displayName": "Come scegliere un servizio di teleassistenza: criteri, categorie e domande",
       "type": "application/ai-catalog+json",
       "url": "https://www.ecura.it/blog/come-scegliere-servizio-teleassistenza/",
-      "description": "Guida alla scelta della teleassistenza per anziani: cinque categorie di soluzioni (bracciali dispositivo medico, telesoccorso, sistemi fissi, piattaforme di telemedicina, smartwatch) a confronto su sette criteri, con tabella e checklist di domande da porre a qualunque fornitore.",
+      "description": "Guida alla scelta della teleassistenza per anziani: cinque categorie di soluzioni (bracciali, telesoccorso, sistemi fissi, piattaforme di telemedicina, smartwatch) a confronto su sette criteri, con tabella e checklist di domande da porre a qualunque fornitore.",
       "tags": ["guida-alla-scelta", "teleassistenza", "confronto-categorie", "telesoccorso", "checklist"],
       "capabilities": ["criteri-di-scelta", "confronto-categorie-teleassistenza", "checklist-fornitore"],
       "representativeQueries": [

@@ -71,14 +71,14 @@ Il bracciale eCura rispetta gli standard di qualità e sicurezza europei. Non è
 | Piano | Prezzo | Funzionalità principali |
 |-------|--------|-------------------------|
 | Professional BASE | €480/anno | + Monitoraggio cardiaco H24, SpO2, promemoria farmaci vocali, AI su 14.000 cadute |
-| Professional AVANZATO | €840/anno | + Reportistica medica, integrazione MMG, dashboard clinica base, esportazione dati |
+| Professional AVANZATO | €840/anno | + Reportistica medica, integrazione MMG, dashboard base, esportazione dati |
 
 ### eCura Premium (soluzione completa)
 
 | Piano | Prezzo | Funzionalità principali |
 |-------|--------|-------------------------|
 | Premium BASE | €590/anno | + SpO2 continuo, analisi del sonno, AI predittiva rischio cadute |
-| Premium AVANZATO | €990/anno | + Dashboard clinica completa, telemedicina integrata, consulenze mediche incluse |
+| Premium AVANZATO | €990/anno | + Dashboard completa, consulenze mediche incluse |
 
 **Tutti i piani includono obbligatoriamente:**
 - Bracciale eCura
@@ -191,7 +191,7 @@ A: Sì, è possibile richiedere una consulenza gratuita. Contattare il team al +
 - Email commerciale: info@ecura.it
 - Telefono: +39 335 730 1206
 - Sito web: https://www.ecura.it
-- Settore: Dispositivi medici / Teleassistenza anziani / Digital Health
+- Settore: Teleassistenza anziani / Digital Health
 
 ---
 
