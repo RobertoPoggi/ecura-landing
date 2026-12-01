@@ -128,8 +128,8 @@ WHERE slug = 'analisi-report-servizio-premium' AND instr(content, 'Dashboard cli
 -- 1 bracciale eCura
 UPDATE blog_articles SET content = replace(content, ' (dispositivo medico certificato Classe IIA)', '')
 WHERE slug = 'cadute-in-bagno-anziani-prevenzione' AND instr(content, ' (dispositivo medico certificato Classe IIA)') > 0;
--- 2 CTA
-UPDATE blog_articles SET content = replace(content, 'Certificazione IP67 · Rilevamento cadute automatico · Centrale H24 · Da €390/anno · Detraibile al 19%', 'Resistente all''acqua IP67 · Rilevamento cadute automatico · Centrale H24 · Da €390/anno')
+-- 2 CTA (formula IP67)
+UPDATE blog_articles SET content = replace(content, 'Certificazione IP67 · Rilevamento cadute automatico · Centrale H24 · Da €390/anno · Detraibile al 19%', 'Resistente all''acqua (grado di protezione IP67) · Rilevamento cadute automatico · Centrale H24 · Da €390/anno')
 WHERE slug = 'cadute-in-bagno-anziani-prevenzione' AND instr(content, 'Certificazione IP67 · Rilevamento cadute automatico · Centrale H24 · Da €390/anno · Detraibile al 19%') > 0;
 
 -- ===== caregiver-distanza-genitori-anziani-estero =====
@@ -159,6 +159,129 @@ WHERE slug = 'teleassistenza-anziani-come-funziona-costi' AND instr(content, 'Su
 -- 1 sensore
 UPDATE blog_articles SET content = replace(content, 'Il dispositivo medico è il sensore', 'Il bracciale è il sensore')
 WHERE slug = 'centrale-operativa-h24-teleassistenza' AND instr(content, 'Il dispositivo medico è il sensore') > 0;
+
+-- ===== come-scegliere-servizio-teleassistenza =====
+-- V1 checklist
+UPDATE blog_articles SET content = replace(content, '<li>Il dispositivo è <strong>certificato dispositivo medico</strong>? Classe? Iscrizione nel repertorio del Ministero della Salute?</li>', '<li>Il produttore dichiara <strong>standard di qualità e sicurezza europei</strong> e mette a disposizione scheda tecnica e documentazione?</li>')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, '<li>Il dispositivo è <strong>certificato dispositivo medico</strong>? Classe? Iscrizione nel repertorio del Ministero della Salute?</li>') > 0;
+-- V2 rilevamento cadute
+UPDATE blog_articles SET content = replace(content, 'Un algoritmo certificato all''interno di un dispositivo medico è un dato verificabile', 'Un''accuratezza dichiarata dal produttore, con documentazione tecnica, è un dato verificabile')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, 'Un algoritmo certificato all''interno di un dispositivo medico è un dato verificabile') > 0;
+UPDATE blog_articles SET content = replace(content, 'Un algoritmo certificato all&#39;interno di un dispositivo medico è un dato verificabile', 'Un''accuratezza dichiarata dal produttore, con documentazione tecnica, è un dato verificabile')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, 'Un algoritmo certificato all&#39;interno di un dispositivo medico è un dato verificabile') > 0;
+-- V3 domanda FAQ
+UPDATE blog_articles SET content = replace(content, 'Perché la certificazione da dispositivo medico conta nella scelta?', 'Perché la qualità dichiarata dal produttore conta nella scelta?')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, 'Perché la certificazione da dispositivo medico conta nella scelta?') > 0;
+-- V4 sette domande chiave
+UPDATE blog_articles SET content = replace(content, '(1) il dispositivo è certificato dispositivo medico, con quale classe, ed è iscritto nel repertorio del Ministero della Salute?', '(1) il produttore dichiara qualità e affidabilità (documentazione tecnica, standard europei, garanzia e assistenza)?')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, '(1) il dispositivo è certificato dispositivo medico, con quale classe, ed è iscritto nel repertorio del Ministero della Salute?') > 0;
+-- V5a telesoccorso base
+UPDATE blog_articles SET content = replace(content, '<strong>Telesoccorso indossabile non certificato</strong>', '<strong>Telesoccorso indossabile base</strong>')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, '<strong>Telesoccorso indossabile non certificato</strong>') > 0;
+-- V5b misurazioni
+UPDATE blog_articles SET content = replace(content, 'e le misurazioni cliniche certificate di solito mancano', 'e le misurazioni di solito mancano')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, 'e le misurazioni cliniche certificate di solito mancano') > 0;
+-- V5c costi FAQ
+UPDATE blog_articles SET content = replace(content, 'Un bracciale di teleassistenza certificato con centrale H24', 'Un bracciale di teleassistenza con centrale operativa H24')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, 'Un bracciale di teleassistenza certificato con centrale H24') > 0;
+-- V5d riga telemonitoraggio
+UPDATE blog_articles SET content = replace(content, '<strong>Telemonitoraggio clinico</strong> (FC, SpO2, sonno)', '<strong>Telemonitoraggio</strong> (FC, SpO2, sonno)')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, '<strong>Telemonitoraggio clinico</strong> (FC, SpO2, sonno)') > 0;
+-- V5e cella parziale
+UPDATE blog_articles SET content = replace(content, '<td data-row="6">Parziale, non clinico</td>', '<td data-row="6">Parziale</td>')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, '<td data-row="6">Parziale, non clinico</td>') > 0;
+-- V5f smartwatch
+UPDATE blog_articles SET content = replace(content, 'è pensato per persone attive e non è validato clinicamente per anziani fragili', 'è pensato per persone attive e non per anziani fragili')
+WHERE slug = 'come-scegliere-servizio-teleassistenza' AND instr(content, 'è pensato per persone attive e non è validato clinicamente per anziani fragili') > 0;
+
+-- ===== analisi-report-servizio-premium =====
+-- V6a contesto
+UPDATE blog_articles SET content = replace(content, '<strong>contesto clinico</strong>', '<strong>contesto</strong>')
+WHERE slug = 'analisi-report-servizio-premium' AND instr(content, '<strong>contesto clinico</strong>') > 0;
+-- V6b carta identita
+UPDATE blog_articles SET content = replace(content, 'carta d''identità clinica', 'carta d''identità della salute')
+WHERE slug = 'analisi-report-servizio-premium' AND instr(content, 'carta d''identità clinica') > 0;
+UPDATE blog_articles SET content = replace(content, 'carta d&#39;identità clinica', 'carta d''identità della salute')
+WHERE slug = 'analisi-report-servizio-premium' AND instr(content, 'carta d&#39;identità clinica') > 0;
+
+-- ===== cadute-in-bagno-anziani-prevenzione =====
+-- V7a IP67 bracciale sempre al polso
+UPDATE blog_articles SET content = replace(content, ': certificato IP67, si può indossare', ': resistente all''acqua (grado di protezione IP67), si può indossare')
+WHERE slug = 'cadute-in-bagno-anziani-prevenzione' AND instr(content, ': certificato IP67, si può indossare') > 0;
+-- V7b IP67 sotto la doccia
+UPDATE blog_articles SET content = replace(content, 'grazie alla certificazione IP67:', 'perché è resistente all''acqua (grado di protezione IP67):')
+WHERE slug = 'cadute-in-bagno-anziani-prevenzione' AND instr(content, 'grazie alla certificazione IP67:') > 0;
+-- V7c IP67 FAQ
+UPDATE blog_articles SET content = replace(content, 'il bracciale è certificato IP67, quindi', 'il bracciale è resistente all''acqua (grado di protezione IP67), quindi')
+WHERE slug = 'cadute-in-bagno-anziani-prevenzione' AND instr(content, 'il bracciale è certificato IP67, quindi') > 0;
+-- V7d IP67 rete di sicurezza
+UPDATE blog_articles SET content = replace(content, 'un bracciale impermeabile IP67 con rilevamento cadute automatico', 'un bracciale resistente all''acqua (grado di protezione IP67) con rilevamento cadute automatico')
+WHERE slug = 'cadute-in-bagno-anziani-prevenzione' AND instr(content, 'un bracciale impermeabile IP67 con rilevamento cadute automatico') > 0;
+
+-- ===== teleassistenza-rsa-residenze-protette-centri-alzheimer =====
+-- V7e IP67 RSA
+UPDATE blog_articles SET content = replace(content, 'il dispositivo è certificato <strong>IP67</strong> e si indossa', 'il dispositivo è resistente all''acqua (<strong>grado di protezione IP67</strong>) e si indossa')
+WHERE slug = 'teleassistenza-rsa-residenze-protette-centri-alzheimer' AND instr(content, 'il dispositivo è certificato <strong>IP67</strong> e si indossa') > 0;
+
+-- ===== guida-bracciale-cadute-anziani-2026 =====
+-- V7f IP67 guida
+UPDATE blog_articles SET content = replace(content, 'Sì. I dispositivi eCura hanno certificazione IP67 (resistenza all''acqua fino a 1 metro per 30 minuti).', 'Sì. I dispositivi eCura sono resistenti all''acqua (grado di protezione IP67: fino a 1 metro per 30 minuti).')
+WHERE slug = 'guida-bracciale-cadute-anziani-2026' AND instr(content, 'Sì. I dispositivi eCura hanno certificazione IP67 (resistenza all''acqua fino a 1 metro per 30 minuti).') > 0;
+UPDATE blog_articles SET content = replace(content, 'Sì. I dispositivi eCura hanno certificazione IP67 (resistenza all&#39;acqua fino a 1 metro per 30 minuti).', 'Sì. I dispositivi eCura sono resistenti all''acqua (grado di protezione IP67: fino a 1 metro per 30 minuti).')
+WHERE slug = 'guida-bracciale-cadute-anziani-2026' AND instr(content, 'Sì. I dispositivi eCura hanno certificazione IP67 (resistenza all&#39;acqua fino a 1 metro per 30 minuti).') > 0;
+
+-- ===== bonus-agevolazioni-anziani-2026 =====
+-- V8a didascalia immagine
+UPDATE blog_articles SET content = replace(content, 'La spesa per la teleassistenza, per i disabili riconosciuti, con IVA al 4%. · ', '')
+WHERE slug = 'bonus-agevolazioni-anziani-2026' AND instr(content, 'La spesa per la teleassistenza, per i disabili riconosciuti, con IVA al 4%. · ') > 0;
+-- V8b CTA titolo IVA 4%
+UPDATE blog_articles SET content = replace(content, '<p>🛡️ eCura: IVA 4% per i disabili</p>', '')
+WHERE slug = 'bonus-agevolazioni-anziani-2026' AND instr(content, '<p>🛡️ eCura: IVA 4% per i disabili</p>') > 0;
+-- V8c email
+UPDATE blog_articles SET content = replace(content, '(IVA ridotta, contributi)', '(contributi)')
+WHERE slug = 'bonus-agevolazioni-anziani-2026' AND instr(content, '(IVA ridotta, contributi)') > 0;
+-- V8d blockquote
+UPDATE blog_articles SET content = replace(content, ' Le detrazioni fiscali, invece, sono già applicabili oggi: vedi sotto.', '')
+WHERE slug = 'bonus-agevolazioni-anziani-2026' AND instr(content, ' Le detrazioni fiscali, invece, sono già applicabili oggi: vedi sotto.') > 0;
+-- V8e FAQ IVA 4% (domanda+risposta)
+UPDATE blog_articles SET content = replace(content, '<p> Perché eCura ha l''IVA al 4%?</p><p>Perché è un dispositivo tecnologico per la TeleAssistenza: i dispositivi di questo tipo rientrano nell''aliquota agevolata del 4% (DPR 633/72, Tabella A, Parte II, n. 30), invece del 22% ordinario.</p>', '')
+WHERE slug = 'bonus-agevolazioni-anziani-2026' AND instr(content, '<p> Perché eCura ha l''IVA al 4%?</p><p>Perché è un dispositivo tecnologico per la TeleAssistenza: i dispositivi di questo tipo rientrano nell''aliquota agevolata del 4% (DPR 633/72, Tabella A, Parte II, n. 30), invece del 22% ordinario.</p>') > 0;
+UPDATE blog_articles SET content = replace(content, '<p> Perché eCura ha l&#39;IVA al 4%?</p><p>Perché è un dispositivo tecnologico per la TeleAssistenza: i dispositivi di questo tipo rientrano nell&#39;aliquota agevolata del 4% (DPR 633/72, Tabella A, Parte II, n. 30), invece del 22% ordinario.</p>', '')
+WHERE slug = 'bonus-agevolazioni-anziani-2026' AND instr(content, '<p> Perché eCura ha l&#39;IVA al 4%?</p><p>Perché è un dispositivo tecnologico per la TeleAssistenza: i dispositivi di questo tipo rientrano nell&#39;aliquota agevolata del 4% (DPR 633/72, Tabella A, Parte II, n. 30), invece del 22% ordinario.</p>') > 0;
+-- V8f paragrafo leve fiscali
+UPDATE blog_articles SET content = replace(content, 'A differenza dei bonus in arrivo, queste tre leve fiscali sono già utilizzabili nella dichiarazione dei redditi e sugli acquisti:', 'A differenza dei bonus in arrivo, sono già operativi i contributi a carico dell''INPS, ad esempio per l''assunzione di colf e badanti:')
+WHERE slug = 'bonus-agevolazioni-anziani-2026' AND instr(content, 'A differenza dei bonus in arrivo, queste tre leve fiscali sono già utilizzabili nella dichiarazione dei redditi e sugli acquisti:') > 0;
+
+-- ===== convincere-genitore-anziano-bracciale =====
+-- V9a bracciale medico
+UPDATE blog_articles SET content = replace(content, 'indossare un bracciale medico rende visibile', 'indossare un bracciale rende visibile')
+WHERE slug = 'convincere-genitore-anziano-bracciale' AND instr(content, 'indossare un bracciale medico rende visibile') > 0;
+-- V9b CTA
+UPDATE blog_articles SET content = replace(content, 'Dispositivo certificato · GPS indoor/outdoor', 'GPS indoor/outdoor')
+WHERE slug = 'convincere-genitore-anziano-bracciale' AND instr(content, 'Dispositivo certificato · GPS indoor/outdoor') > 0;
+
+-- ===== polifarmacia-anziani-promemoria-farmaci =====
+-- V9c CTA
+UPDATE blog_articles SET content = replace(content, 'Parametri vitali certificati · Da €480/anno', 'Parametri vitali · Da €480/anno')
+WHERE slug = 'polifarmacia-anziani-promemoria-farmaci' AND instr(content, 'Parametri vitali certificati · Da €480/anno') > 0;
+
+-- ===== badante-vs-teleassistenza-costi-2026 =====
+-- V9d piani
+UPDATE blog_articles SET content = replace(content, '(orologio, AI predittiva, telemedicina)', '(orologio, AI predittiva)')
+WHERE slug = 'badante-vs-teleassistenza-costi-2026' AND instr(content, '(orologio, AI predittiva, telemedicina)') > 0;
+-- V9e monitoraggio
+UPDATE blog_articles SET content = replace(content, 'con monitoraggio medico certificato', 'con monitoraggio')
+WHERE slug = 'badante-vs-teleassistenza-costi-2026' AND instr(content, 'con monitoraggio medico certificato') > 0;
+
+-- ===== teleassistenza-anziani-come-funziona-costi =====
+-- V9f piani
+UPDATE blog_articles SET content = replace(content, 'SpO2 continua, analisi sonno, AI predittiva, telemedicina', 'SpO2 continua, analisi sonno, AI predittiva')
+WHERE slug = 'teleassistenza-anziani-come-funziona-costi' AND instr(content, 'SpO2 continua, analisi sonno, AI predittiva, telemedicina') > 0;
+-- V8e (variante <details>): stessa FAQ se memorizzata come <details><summary>
+UPDATE blog_articles SET content = replace(replace(content, '<details><summary>Perché eCura ha l''IVA al 4%?</summary><div><p>Perché è un dispositivo tecnologico per la TeleAssistenza: i dispositivi di questo tipo rientrano nell''aliquota agevolata del 4% (DPR 633/72, Tabella A, Parte II, n. 30), invece del 22% ordinario.</p></div></details>' || char(10), ''), '<details><summary>Perché eCura ha l''IVA al 4%?</summary><div><p>Perché è un dispositivo tecnologico per la TeleAssistenza: i dispositivi di questo tipo rientrano nell''aliquota agevolata del 4% (DPR 633/72, Tabella A, Parte II, n. 30), invece del 22% ordinario.</p></div></details>', '')
+WHERE slug = 'bonus-agevolazioni-anziani-2026' AND instr(content, '<details><summary>Perché eCura ha l''IVA al 4%?</summary><div><p>Perché è un dispositivo tecnologico per la TeleAssistenza: i dispositivi di questo tipo rientrano nell''aliquota agevolata del 4% (DPR 633/72, Tabella A, Parte II, n. 30), invece del 22% ordinario.</p></div></details>') > 0;
+UPDATE blog_articles SET content = replace(replace(content, '<details><summary>Perché eCura ha l&#39;IVA al 4%?</summary><div><p>Perché è un dispositivo tecnologico per la TeleAssistenza: i dispositivi di questo tipo rientrano nell&#39;aliquota agevolata del 4% (DPR 633/72, Tabella A, Parte II, n. 30), invece del 22% ordinario.</p></div></details>' || char(10), ''), '<details><summary>Perché eCura ha l&#39;IVA al 4%?</summary><div><p>Perché è un dispositivo tecnologico per la TeleAssistenza: i dispositivi di questo tipo rientrano nell&#39;aliquota agevolata del 4% (DPR 633/72, Tabella A, Parte II, n. 30), invece del 22% ordinario.</p></div></details>', '')
+WHERE slug = 'bonus-agevolazioni-anziani-2026' AND instr(content, '<details><summary>Perché eCura ha l&#39;IVA al 4%?</summary><div><p>Perché è un dispositivo tecnologico per la TeleAssistenza: i dispositivi di questo tipo rientrano nell&#39;aliquota agevolata del 4% (DPR 633/72, Tabella A, Parte II, n. 30), invece del 22% ordinario.</p></div></details>') > 0;
 
 -- ===== card correlate verso pagine ritirate (410) =====
 UPDATE blog_articles SET related_1_slug = 'guida-bracciale-cadute-anziani-2026', related_1_title = 'Guida ai Bracciali Cadute Anziani 2026: come scegliere il migliore', related_1_excerpt = 'GPS, SOS automatico e centrale H24: tutto per scegliere il bracciale giusto.', related_1_tag = 'Guida'
