@@ -141,7 +141,6 @@ function fmtDate(d) {
 // Questi slug hanno titolo/desc troppo lunga nel D1; override diretto nel template
 // finché non si ha accesso wrangler per eseguire la migration 0006_fix_titles_desc.sql.
 const TITLE_OVERRIDES = {
-  'dispositivo-medico-classe-iia-anziani':   'Dispositivo Medico Classe IIA: guida completa',
   'centrale-operativa-h24-teleassistenza':   'Centrale Operativa H24: come funziona davvero',
   'anziano-solo-casa-soluzioni-sicurezza':   'Anziano Solo in Casa: soluzioni di sicurezza 2026',
   'caregiver-distanza-genitori-anziani-estero': 'Caregiver a Distanza: assistere i genitori anziani',
