@@ -81,3 +81,9 @@
   Access-Control-Allow-Methods: POST, OPTIONS
   Access-Control-Allow-Headers: Content-Type
   Cache-Control: no-store
+
+# Documento interno: fuori da motori di ricerca e crawler AI (noindex), raggiungibile solo da link diretto
+/strategia-seo-link-building/*
+  X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
+/strategia-seo-link-building
+  X-Robots-Tag: noindex, nofollow, noarchive, noimageindex

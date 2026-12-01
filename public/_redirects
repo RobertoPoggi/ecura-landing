@@ -5,10 +5,8 @@
 /chi-siamo/  /  301
 /chi-siamo   /  301
 
-# Documento interno strategia SEO — noindex, reindirizza a homepage
-# Elimina confusione GSC "alternativa con canonical" causata da noindex+canonical
-/strategia-seo-link-building/  /  301
-/strategia-seo-link-building   /  301
+# Documento interno strategia SEO: raggiungibile da link diretto, NOINDEX (meta robots + X-Robots-Tag in _headers), fuori da sitemap e da robots.txt per ogni crawler.
+# (01/12/2026: rimosso il redirect 301 alla home, decisione del titolare; la pagina non ha canonical, quindi nessuna ambiguita' per GSC)
 
 # Cloudflare email protection — rimandare alla homepage
 # (l'URL cdn-cgi/l/email-protection viene generata da Cloudflare Email Obfuscation)

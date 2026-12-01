@@ -37,106 +37,133 @@ Disallow: /strategia-seo-link-building/
 
 User-agent: Googlebot-Image
 Allow: /img/
+Disallow: /strategia-seo-link-building/
 
 User-agent: Googlebot-News
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 # Google Mobile
 User-agent: Googlebot-Mobile
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Google AdsBot
 User-agent: AdsBot-Google
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 User-agent: AdsBot-Google-Mobile
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Bing / Microsoft (Edge, Internet Explorer, Explorer, Copilot Search)
 User-agent: Bingbot
 Allow: /
 Disallow: /admin/
+Disallow: /strategia-seo-link-building/
 
 User-agent: msnbot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 User-agent: msnbot-media
 Allow: /img/
+Disallow: /strategia-seo-link-building/
 
 # Yahoo Search
 User-agent: Slurp
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # DuckDuckGo
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Yandex
 User-agent: YandexBot
 Allow: /
 Disallow: /admin/
+Disallow: /strategia-seo-link-building/
 
 User-agent: YandexImages
 Allow: /img/
+Disallow: /strategia-seo-link-building/
 
 # Baidu
 User-agent: Baiduspider
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Apple (Safari, Siri, Spotlight)
 User-agent: Applebot
 Allow: /
 Disallow: /admin/
+Disallow: /strategia-seo-link-building/
 
 # Brave Search
 User-agent: Brave
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 User-agent: BraveSearch
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 User-agent: BraveLocalSearch
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Kagi Search
 User-agent: Kagibot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Ecosia (Firefox-based green search)
 User-agent: Ecosiabot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Qwant
 User-agent: Qwantify
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Seznam (CEE)
 User-agent: SeznamBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Sogou (Cina)
 User-agent: Sogou
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Naver (Corea)
 User-agent: Yeti
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Mojeek
 User-agent: MojeekBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Marginalia
 User-agent: MarginaliaBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # You.com
 User-agent: YouBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Andi Search
 User-agent: AndiSearch
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # ──────────────────────────────────────────────────────────────────
 # AI CRAWLER — GRANDI MODELLI LINGUISTICI (LLM)
@@ -149,13 +176,16 @@ Allow: /blog/
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /admin/
+Disallow: /strategia-seo-link-building/
 
 User-agent: ChatGPT-User
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Anthropic — Claude
 User-agent: ClaudeBot
@@ -164,13 +194,16 @@ Allow: /blog/
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /admin/
+Disallow: /strategia-seo-link-building/
 
 User-agent: Claude-Web
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Google — Gemini, Bard, NotebookLM, Google AI Overview
 User-agent: Google-Extended
@@ -179,28 +212,35 @@ Allow: /blog/
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /admin/
+Disallow: /strategia-seo-link-building/
 
 User-agent: GoogleOther
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 User-agent: Googlebot-Extended
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Google AI Studio / Vertex AI
 User-agent: VertexBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Microsoft — Copilot, Bing Chat, Bing AI, Azure OpenAI
 User-agent: BingPreview
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 User-agent: Copilot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 User-agent: MicrosoftPreview
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Perplexity AI
 User-agent: PerplexityBot
@@ -209,119 +249,148 @@ Allow: /blog/
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /admin/
+Disallow: /strategia-seo-link-building/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # DeepSeek
 User-agent: DeepSeek
 Allow: /
 Allow: /blog/
 Allow: /llms.txt
+Disallow: /strategia-seo-link-building/
 
 User-agent: DeepSeekBot
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 # Meta AI — Llama, Meta.ai
 User-agent: meta-externalagent
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 User-agent: FacebookBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 User-agent: Llama
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Apple — Apple Intelligence, Siri AI
 User-agent: Applebot-Extended
 Allow: /
 Allow: /blog/
 Allow: /llms.txt
+Disallow: /strategia-seo-link-building/
 
 # Mistral AI
 User-agent: MistralBot
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 User-agent: mistral-ai
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Cohere
 User-agent: cohere-ai
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 # Amazon — Alexa, Rufus, Amazon AI
 User-agent: Amazonbot
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 User-agent: AmazonBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Grok (xAI / Elon Musk / X.com)
 User-agent: Grok
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 User-agent: xAI
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 User-agent: GrokBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # You.com AI search
 User-agent: YouBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Brave Leo AI
 User-agent: BraveLeo
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 User-agent: BraveAI
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Kagi AI (Walter, Summarizer)
 User-agent: Kagi
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 User-agent: KagiBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Phind (dev-focused AI search)
 User-agent: PhindBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Andi AI Search
 User-agent: AndiBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Liner (AI search)
 User-agent: LinerBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Arc Browser AI (The Browser Company)
 User-agent: ArcBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Felo AI Search
 User-agent: FeloBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Exa AI
 User-agent: ExaBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Waldo (AI search)
 User-agent: WaldoBot
 Allow: /
+Disallow: /strategia-seo-link-building/
 
 # Common Crawl (base per training molti LLM)
 User-agent: CCBot
 Allow: /
 Allow: /blog/
+Disallow: /strategia-seo-link-building/
 
 # ──────────────────────────────────────────────────────────────────
 # SEO TOOLS — CRAWL-DELAY (bot aggressivi)
@@ -329,15 +398,19 @@ Allow: /blog/
 
 User-agent: AhrefsBot
 Crawl-delay: 10
+Disallow: /strategia-seo-link-building/
 
 User-agent: SemrushBot
 Crawl-delay: 10
+Disallow: /strategia-seo-link-building/
 
 User-agent: DotBot
 Crawl-delay: 10
+Disallow: /strategia-seo-link-building/
 
 User-agent: MJ12bot
 Disallow: /
 
 User-agent: DataForSeoBot
 Crawl-delay: 30
+Disallow: /strategia-seo-link-building/
