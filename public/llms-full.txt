@@ -43,7 +43,7 @@ Il bracciale eCura rispetta gli standard di qualità e sicurezza europei. Non è
 - Fallback 2G dove manca la copertura 4G
 - Localizzazione: GPS (~10 m), A-GPS (~1 km), Wi-Fi (~15 m)
 - Durata batteria: 3 giorni
-- **Resistente all'acqua** IP67 — lavabile, portabile sotto la doccia
+- **Resistente all'acqua** (grado di protezione IP67) — lavabile, portabile sotto la doccia
 - **Cardiofrequenzimetro** e **ossimetro SpO2** (nei piani Professional e Premium)
 
 ### Funzionamento
