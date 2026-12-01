@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const BLOCCHI_CON_TESTO = ['EC-01', 'EC-02', 'EC-03', 'EC-05', 'EC-06', 'EC-12'];
+export const BLOCCHI_CON_TESTO = ['EC-01', 'EC-02', 'EC-03', 'EC-05', 'EC-06'];
 export const MOTIVO_SEED = 'Popolamento iniziale da Claim Matrix / snapshot live';
 export const AUTORE_SEED = 'sistema/seed';
 
@@ -28,18 +28,16 @@ const righe = (html, re) => html.split('\n').filter(l => re.test(l));
 /**
  * Regioni dei blocchi nei template: per ogni blocco, il file (nome dello snapshot) e come trovare [inizio, fine) nell'HTML.
  * Le STESSE regioni servono a (1) estrarre la versione ORIGINALE dallo snapshot, (2) inserire i marker nei template
- * (scripts/claim-dm/inserisci-marker.mjs). Mappatura del 22/11: EC-12 = solo guida dispositivi. EC-04 (pagina confronto) ritirato il 30/11: pagina eliminata, nessuna regione.
+ * (scripts/claim-dm/inserisci-marker.mjs). EC-04 (pagina confronto) ritirato il 30/11 ed EC-12 (guida dispositivi) ritirato l'01/12: pagine servite con 410, nessuna regione.
  * Blocchi non elencati (EC-02: richiami sparsi, EC-06: meta/title multi-riga) => nessuna regione: ORIGINALE vuota e SEGNALATA,
  * il blocco resta inerte (contenuto statico del template). Non si inventa nulla.
  */
 // Le regioni sono SOLO il contenuto interno: il wrapper (tag <main>/<section>, classi, aria, H1 dove previsto) resta nel template.
-const trovaMain = h => { const a = '<main id="main-content">'; const i = h.indexOf(a); const j = h.indexOf('</main>', i); return i >= 0 && j > i ? [i + a.length, j] : null; };
 const trovaSezione = (h, apertura) => { const s = sezione(h, apertura); if (!s) return null; const i = h.indexOf(s); return [h.indexOf('>', i) + 1, i + s.length - '</section>'.length]; };
 export const REGIONI = {
   'EC-01': { file: 'home.html', trova: h => { const i = h.indexOf('<h1>Bracciale Cadute Anziani'); const j = h.indexOf('</p>', h.indexOf('class="lead"', i)); return i >= 0 && j > i ? [i, j + 4] : null; } },
   'EC-03': { file: 'home.html', trova: h => trovaSezione(h, '<section class="mb-5" id="pricingPlan"') },
   'EC-05': { file: 'home.html', trova: h => trovaSezione(h, '<section id="recensioni"') },
-  'EC-12': { file: 'guida-dispositivi-medici-teleassistenza.html', trova: trovaMain },
 };
 export const ESTRATTORI = {
   ...Object.fromEntries(Object.entries(REGIONI).map(([id, r]) => [id, l => { const h = l(r.file); if (!h) return null; const reg = r.trova(h); return reg ? h.slice(reg[0], reg[1]) : null; }])),

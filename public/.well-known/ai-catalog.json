@@ -12,13 +12,11 @@
       "displayName": "eCura Homepage — Bracciale Cadute Anziani",
       "type": "application/ai-catalog+json",
       "url": "https://www.ecura.it/",
-      "description": "Pagina principale eCura. Bracciale cadute anziani con GPS indoor/outdoor, SOS automatico, rilevamento AI cadute e Centrale Operativa H24. Dispositivo medico certificato Classe IIA. Detraibile 19%. Da €390/anno.",
-      "tags": ["teleassistenza", "anziani", "bracciale-cadute", "gps", "dispositivo-medico"],
+      "description": "Pagina principale eCura. Bracciale cadute anziani con GPS indoor/outdoor, SOS automatico, rilevamento AI cadute e Centrale Operativa H24. Da €390/anno.",
+      "tags": ["teleassistenza", "anziani", "bracciale-cadute", "gps"],
       "capabilities": ["rilevamento-cadute-automatico", "gps-indoor-outdoor", "sos-emergenza", "centrale-h24", "monitoraggio-anziani"],
       "representativeQueries": [
         "bracciale cadute anziani con GPS e teleassistenza",
-        "dispositivo medico classe IIA per anziani",
-        "bracciale emergenza anziani detraibile 19%",
         "teleassistenza anziani con centrale operativa h24",
         "come funziona eCura bracciale anziani"
       ],
@@ -38,23 +36,6 @@
         "bracciale anziani come rileva le cadute automaticamente",
         "app teleassistenza anziani per familiari",
         "GPS anziani indoor come funziona"
-      ],
-      "version": "1.0",
-      "updatedAt": "2026-09-22T00:00:00Z"
-    },
-    {
-      "identifier": "urn:air:ecura.it:pages:detraibile",
-      "displayName": "Bracciale Anziani Detraibile al 19% — Guida Fiscale",
-      "type": "application/ai-catalog+json",
-      "url": "https://www.ecura.it/bracciale-anziani-detraibile/",
-      "description": "Guida completa alla detraibilità fiscale del bracciale eCura: detrazione IRPEF 19% come dispositivo medico Classe IIA, IVA agevolata 4% Legge 104 per disabilità al 100%.",
-      "tags": ["detraibile", "fiscale", "irpef", "legge-104", "iva-agevolata"],
-      "capabilities": ["informazioni-detrazione-fiscale", "iva-agevolata-4-percento", "rimborso-irpef"],
-      "representativeQueries": [
-        "bracciale anziani detraibile 19 percento IRPEF",
-        "dispositivo medico anziani detraibile fiscalmente",
-        "IVA agevolata 4% bracciale anziani Legge 104",
-        "come detrarre spese teleassistenza anziani"
       ],
       "version": "1.0",
       "updatedAt": "2026-09-22T00:00:00Z"
@@ -90,23 +71,6 @@
         "guida sicurezza anziani in casa",
         "ausili per anziani per evitare cadute",
         "esercizi per prevenire cadute negli anziani"
-      ],
-      "version": "1.0",
-      "updatedAt": "2026-09-22T00:00:00Z"
-    },
-    {
-      "identifier": "urn:air:ecura.it:pages:dispositivi-medici",
-      "displayName": "Guida Dispositivi Medici e Teleassistenza",
-      "type": "application/ai-catalog+json",
-      "url": "https://www.ecura.it/guida-dispositivi-medici-teleassistenza/",
-      "description": "Come scegliere un dispositivo medico per teleassistenza anziani: certificazione MDR Classe IIA, codice EUDAMED, funzionalità cliniche, detrazioni fiscali e documentazione.",
-      "tags": ["dispositivo-medico", "mdr", "classe-iia", "eudamed", "teleassistenza"],
-      "capabilities": ["informazioni-certificazione-medica", "guida-scelta-dispositivo", "normativa-mdr"],
-      "representativeQueries": [
-        "dispositivo medico classe IIA teleassistenza anziani",
-        "come scegliere dispositivo medico certificato anziani",
-        "differenza teleassistenza dispositivo medico e non",
-        "certificazione MDR anziani cosa significa"
       ],
       "version": "1.0",
       "updatedAt": "2026-09-22T00:00:00Z"
@@ -188,7 +152,7 @@
       "type": "application/ai-catalog+json",
       "url": "https://www.ecura.it/blog/come-scegliere-servizio-teleassistenza/",
       "description": "Guida alla scelta della teleassistenza per anziani: cinque categorie di soluzioni (bracciali dispositivo medico, telesoccorso, sistemi fissi, piattaforme di telemedicina, smartwatch) a confronto su sette criteri, con tabella e checklist di domande da porre a qualunque fornitore.",
-      "tags": ["guida-alla-scelta", "teleassistenza", "confronto-categorie", "dispositivo-medico", "telesoccorso", "checklist"],
+      "tags": ["guida-alla-scelta", "teleassistenza", "confronto-categorie", "telesoccorso", "checklist"],
       "capabilities": ["criteri-di-scelta", "confronto-categorie-teleassistenza", "checklist-fornitore"],
       "representativeQueries": [
         "come scegliere un servizio di teleassistenza per anziani",

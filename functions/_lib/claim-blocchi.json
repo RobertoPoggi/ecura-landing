@@ -11,10 +11,8 @@
       "titolo": "Schede dispositivo (classe, BD/RDM, CND)",
       "pagine": [
         "/",
-        "/bracciale-anziani-detraibile/",
         "/come-funziona-bracciale-ecura/",
         "/guida-cadute-anziani/",
-        "/guida-dispositivi-medici-teleassistenza/",
         "/statistiche-cadute-anziani-italia/"
       ]
     },
@@ -22,10 +20,8 @@
       "titolo": "Prezzi + markup strutturale Product/MedicalDevice",
       "pagine": [
         "/",
-        "/bracciale-anziani-detraibile/",
         "/come-funziona-bracciale-ecura/",
         "/guida-cadute-anziani/",
-        "/guida-dispositivi-medici-teleassistenza/",
         "/partner/"
       ]
     },
@@ -39,19 +35,11 @@
       "titolo": "Meta, title, alt, OG",
       "pagine": [
         "/",
-        "/bracciale-anziani-detraibile/",
         "/come-funziona-bracciale-ecura/",
         "/guida-cadute-anziani/",
-        "/guida-dispositivi-medici-teleassistenza/",
         "/partner/",
         "/privacy-policy/",
         "/statistiche-cadute-anziani-italia/"
-      ]
-    },
-    "EC-12": {
-      "titolo": "Guida dispositivi medici (rilevata live 22/11)",
-      "pagine": [
-        "/guida-dispositivi-medici-teleassistenza/"
       ]
     }
   }

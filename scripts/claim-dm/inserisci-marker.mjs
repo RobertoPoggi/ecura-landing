@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { REGIONI } from './seed-lib.mjs';
 import { PAGINE } from '../../functions/_lib/claim-pagine.js';
 
-const FILE_PUBLIC = { 'home.html': 'public/index.html', 'confronto-bracciali-anziani.html': 'public/confronto-bracciali-anziani/index.html', 'guida-dispositivi-medici-teleassistenza.html': 'public/guida-dispositivi-medici-teleassistenza/index.html' };
+const FILE_PUBLIC = { 'home.html': 'public/index.html' };
 const check = process.argv.includes('--check');
 let mancanti = 0;
 const perFile = {};

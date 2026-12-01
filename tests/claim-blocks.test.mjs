@@ -361,13 +361,13 @@ await t('17: seed SQL generato — identico al seed applicativo, escaping corret
 })
 await t('17: ORIGINALE dallo snapshot live — estratta per i blocchi estraibili, mai da \"elemento_originale_rilevato\"', () => {
   const o = estraiOriginali(SNAP)
-  for (const id of ['EC-01', 'EC-03', 'EC-05', 'EC-06', 'EC-12']) assert.ok(o[id] && o[id].length > 100, 'ORIGINALE ' + id)
+  for (const id of ['EC-01', 'EC-03', 'EC-05', 'EC-06']) assert.ok(o[id] && o[id].length > 100, 'ORIGINALE ' + id)
   assert.ok(!('EC-04' in o), 'EC-04 ritirato il 30/11 (pagina eliminata): nessuna ORIGINALE da estrarre')
   assert.ok(!o['EC-02'], 'EC-02: nessuna regione unica, da mappare a mano (resta vuota, non inventata)')
   const js = { blocchi: BLOCCHI_CON_TESTO.map(id => ({ block_id: id, elemento_originale_rilevato: 'CITAZIONE-DA-NON-USARE', versione_transitoria: 't', versione_autorizzata: null })) }
   for (const r of righe(js, o)) assert.ok(!r.versione_originale.includes('CITAZIONE-DA-NON-USARE'))
 })
-await t('17: mappatura blocchi→pagine (corretta 22/11): nessuna pagina /blog/*, EC-04 ritirato, EC-12 = solo guida dispositivi, pagine esistenti in public/', () => {
+await t('17: mappatura blocchi→pagine (corretta 22/11): nessuna pagina /blog/*, EC-04 ed EC-12 ritirati, pagine esistenti in public/', () => {
   for (const id of BLOCCHI_CON_TESTO) {
     const m = mappa.blocchi[id]; assert.ok(m && m.titolo && m.pagine.length > 0, id)
     for (const p of m.pagine) {
@@ -377,10 +377,11 @@ await t('17: mappatura blocchi→pagine (corretta 22/11): nessuna pagina /blog/*
   }
   assert.ok(!mappa.blocchi['EC-04'] && !BLOCCHI_CON_TESTO.includes('EC-04'), 'EC-04 ritirato: pagina del confronto eliminata il 30/11')
   for (const [id, m] of Object.entries(mappa.blocchi)) for (const p of ['/confronto-bracciali-anziani/', '/recensioni-ecura-seremy-beghelli/']) assert.ok(!m.pagine.includes(p), `${id}: pagina eliminata ancora mappata (${p})`)
-  assert.deepEqual(mappa.blocchi['EC-12'].pagine, ['/guida-dispositivi-medici-teleassistenza/'])
+  assert.ok(!mappa.blocchi['EC-12'] && !BLOCCHI_CON_TESTO.includes('EC-12'), 'EC-12 ritirato l\'01/12: guida dispositivi servita con 410')
+  for (const [id, m] of Object.entries(mappa.blocchi)) for (const p of ['/bracciale-anziani-detraibile/', '/guida-dispositivi-medici-teleassistenza/']) assert.ok(!m.pagine.includes(p), `${id}: pagina ritirata (410) ancora mappata (${p})`)
   // EC-03 (JSON-LD Product/MedicalDevice/Offer): deve coprire ogni pagina pubblica con quel markup, altrimenti il purge ne dimentica una
   for (const p of mappa.blocchi['EC-03'].pagine.concat(['/'])) assert.ok(mappa.blocchi['EC-03'].pagine.includes(p))
-  const conMarkup = ['/', '/bracciale-anziani-detraibile/', '/come-funziona-bracciale-ecura/', '/guida-cadute-anziani/', '/guida-dispositivi-medici-teleassistenza/']
+  const conMarkup = ['/', '/come-funziona-bracciale-ecura/', '/guida-cadute-anziani/']
   for (const p of conMarkup) {
     const h = fs.readFileSync('public' + (p.endsWith('/') ? p + 'index.html' : p), 'utf8')
     if (/"@type":\s*"(?:Product|MedicalDevice)"/.test(h)) assert.ok(mappa.blocchi['EC-03'].pagine.includes(p), 'EC-03 deve includere ' + p)

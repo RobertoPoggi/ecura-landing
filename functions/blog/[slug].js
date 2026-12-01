@@ -12,6 +12,8 @@ const GONE_SLUGS = new Set([
   'sidly-care-recensioni-clienti-ecura',
   'recensioni-ecura-opinioni-clienti-2026',
   'seremy-recensioni-2026',
+  'bracciale-anziani-detraibile-19-percento',
+  'dispositivo-medico-classe-iia-anziani',
 ]);
 
 function isGoneSlug(slug) {
@@ -600,11 +602,9 @@ ${relatedSection}
         <ul style="list-style:none;padding:0;font-size:.85rem;">
           <li><a href="/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Home</a></li>
           <li><a href="/blog/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Blog eCura</a></li>
-          <li><a href="/bracciale-anziani-detraibile/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Bracciale anziani detraibile</a></li>
           <li><a href="/#faqAccordion" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">FAQ</a></li>
           <li style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)"><span style="font-size:.75rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em">Guide complete</span></li>
           <li><a href="/guida-cadute-anziani/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Guida cadute anziani</a></li>
-          <li><a href="/guida-dispositivi-medici-teleassistenza/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Dispositivi medici &amp; detrazioni</a></li>
           <li><a href="/come-funziona-bracciale-ecura/" style="color:rgba(255,255,255,.7);display:inline-block;padding:4px 0">Come funziona il bracciale eCura</a></li>
         </ul>
       </div>

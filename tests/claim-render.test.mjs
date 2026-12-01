@@ -10,7 +10,7 @@ import { REGIONI, applicaSeed, costruisciRighe, BLOCCHI_CON_TESTO } from '../scr
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('ok  ' + name) }
 const NOW = new Date('2026-11-23T12:00:00.000Z')
 const ago = m => new Date(NOW.getTime() - m * 60000).toISOString()
-const FILE = { 'home.html': 'public/index.html', 'guida-dispositivi-medici-teleassistenza.html': 'public/guida-dispositivi-medici-teleassistenza/index.html' }
+const FILE = { 'home.html': 'public/index.html' }
 const fileDi = p => 'public' + p + 'index.html'
 const leggi = p => fs.readFileSync(fileDi(p), 'utf8')
 const mappa = JSON.parse(fs.readFileSync('functions/_lib/claim-blocchi.json', 'utf8'))
@@ -25,7 +25,6 @@ const TRANS = {
   'EC-01': 'Servizio di teleassistenza per anziani: monitoraggio e assistenza H24.\n\nUn centro di risposta dedicato, 24 ore su 24.',
   'EC-03': '<p>TESTO-TRANS-PREZZI piani da 390 a 990 euro.</p>',
   'EC-05': '<p>TESTO-TRANS-STORIE</p>',
-  'EC-12': '<div><h1>TESTO-TRANS-GUIDA</h1></div>',
 }
 const sintetico = { blocchi: BLOCCHI_CON_TESTO.map(id => ({ block_id: id, versione_transitoria: TRANS[id] || `TESTO-TRANS-${id}`, versione_autorizzata: null })) }
 const dbCon = async (stato, { at = ago(5), orig = originali, mod = {} } = {}) => {
@@ -66,7 +65,7 @@ await t('stato TRANSITORIA → testo TRANSITORIA al posto dell\'originale; ORIGI
   assert.ok(!home.includes(originali['EC-03'].trim().slice(0, 200)) && !home.includes(originali['EC-05'].trim().slice(0, 200)) && !home.includes('Bracciale Cadute Anziani con GPS, SOS Automatico'))
   assert.ok(!/claim:EC/.test(home))
   assert.ok(!('EC-04' in originali) && !Object.keys(PAGINE).includes('/confronto-bracciali-anziani/'), 'EC-04 e pagina confronto ritirati il 30/11')
-  const guida = await pagina('/guida-dispositivi-medici-teleassistenza/', db); assert.ok(guida.includes('TESTO-TRANS-GUIDA'))
+  assert.ok(!Object.keys(PAGINE).includes('/guida-dispositivi-medici-teleassistenza/') && !Object.keys(PAGINE).includes('/bracciale-anziani-detraibile/') && !('EC-12' in originali), 'EC-12 e le due pagine ritirate (410) il 01/12')
 })
 await t('EC-01 testo semplice: primo paragrafo = H1 (unico), secondo = sottotitolo; H1 resta H1 in ogni stato', async () => {
   const home = await pagina('/', await dbCon('TRANSITORIA'))
@@ -157,14 +156,14 @@ await t('servePagina: POST o URL non canonico passano all\'asset, invariati', as
 await t('ORIGINALE seedata dallo SNAPSHOT LIVE (senza email_off) → pagina identica al template a meno dei commenti email_off; le e-mail restano protette', async () => {
   const { estraiOriginali } = await import('../scripts/claim-dm/seed-lib.mjs')
   const snap = estraiOriginali('docs/claim-dm/snapshot-live-2026-11-22')
-  // 30/11: EC-03 (FAQ in home) ed EC-12 (guida dispositivi) sono stati modificati di proposito rispetto allo snapshot 22/11
-  // (rimozione dei contenuti comparativi): per questi due blocchi la ORIGINALE attesa e' la regione del template corrente (senza email_off,
+  // 30/11: EC-03 (FAQ in home) e' stato modificato di proposito rispetto allo snapshot 22/11
+  // (rimozione dei contenuti comparativi): per questo blocco la ORIGINALE attesa e' la regione del template corrente (senza email_off,
   // come lo snapshot); per tutti gli altri blocchi resta la ORIGINALE estratta dallo snapshot, che deve ricostruire la pagina identica.
-  const MODIFICATI_30_11 = ['EC-03', 'EC-12']
+  const MODIFICATI_30_11 = ['EC-03']
   for (const id of MODIFICATI_30_11) assert.notEqual(senzaEO(snap[id]), senzaEO(originali[id]), `${id}: lo snapshot 22/11 non coincide piu' col template (modifica del 30/11)`)
   const orig = { ...snap }; for (const id of MODIFICATI_30_11) orig[id] = originali[id].replace(/<!--\/?email_off-->/g, '')
   const db = await dbCon('ORIGINALE', { orig })
-  for (const p of ['/', '/guida-dispositivi-medici-teleassistenza/']) {
+  for (const p of ['/']) {
     const out = await pagina(p, db); assert.equal(senzaEO(out), senzaEO(senza(leggi(p))), p)
     const fuori = out.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, '').match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/g) || []
     const fuoriTpl = senza(leggi(p)).replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, '').match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/g) || []

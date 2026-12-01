@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
-"""Generate all blog articles for eCura landing site."""
+"""Generate all blog articles for eCura landing site.
+
+DISATTIVATO (01/12/2026): script storico una tantum. Ricreerebbe articoli e link ritirati
+(bracciale-anziani-detraibile, guida-dispositivi-medici-teleassistenza, dispositivo-medico-classe-iia-anziani)
+e i testi sul dispositivo medico / detraibilita 19%. Gli articoli si gestiscono da admin (D1) o direttamente nei file.
+"""
 import os
+import sys
+
+sys.exit("generate_blog.py disattivato: vedi docstring")
 
 BASE = "/home/user/ecura-landing/public"
 

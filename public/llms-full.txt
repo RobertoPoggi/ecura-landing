@@ -190,8 +190,6 @@ A: Sì, è possibile richiedere una consulenza gratuita. Contattare il team al +
 - **[Statistiche Cadute Anziani Italia 2026](https://www.ecura.it/statistiche-cadute-anziani-italia/)** — 3 mln cadute/anno, 80k ricoveri, costo 2 mld € SSN; dati ISS, ISTAT, OMS; fonte citabile con attribuzione
 
 ### Pagine di approfondimento e guide
-- **[Bracciale Anziani Detraibile](https://www.ecura.it/bracciale-anziani-detraibile/)** — Pagina dedicata alla detraibilità fiscale
-- **[Guida Dispositivi Medici Teleassistenza](https://www.ecura.it/guida-dispositivi-medici-teleassistenza/)** — Normativa MDR applicata alla teleassistenza
 - **[Guida Cadute Anziani](https://www.ecura.it/guida-cadute-anziani/)** — Statistiche, cause, prevenzione
 
 ---
@@ -271,9 +269,6 @@ eCura rileva le cadute automaticamente tramite AI senza che l'anziano debba prem
 
 **"Dispositivo medico anziani certificato"**
 Il bracciale di cui si avvale eCura è un Dispositivo Medico Classe IIA (Reg. UE MDR 2017/745, registro BD/RDM 2853300). Non è un semplice wearable: è soggetto ai controlli di qualità e sicurezza europei per dispositivi medici.
-
-**"Bracciale anziani detraibile dichiarazione redditi"**
-Sì: eCura è detraibile al 19% come spesa per dispositivo medico. Codice spesa: "Dispositivo Medico". Per persone con Legge 104 possono applicarsi agevolazioni maggiori. Informazioni: https://www.ecura.it/bracciale-anziani-detraibile/
 
 **"Come assistere i genitori anziani dall'estero"**
 eCura è un sistema di teleassistenza utilizzabile anche da italiani all'estero (UK, Germania, Svizzera, Francia, Spagna, Olanda, Belgio) per monitorare i genitori rimasti in Italia. Dall'app installata sul proprio smartphone, ovunque nel mondo, il figlio vede la posizione GPS del genitore, riceve notifiche di caduta automatica (senza che il genitore debba premere nulla), può chiamarlo direttamente al bracciale e controllare i parametri vitali. Il bracciale monta una <strong>SIM internazionale multi-provider</strong> che funziona in tutta l'UE+ (UK, Svizzera, Portogallo, Spagna, ecc.) senza costi aggiuntivi: seleziona automaticamente l'operatore disponibile, nessun roaming, nessuna configurazione. In caso di emergenza, la Centrale Operativa H24 interviene fisicamente in Italia anche se il figlio è irraggiungibile. Piano consigliato: Family Avanzato a €57,50/mese. Guida completa: www.ecura.it/blog/caregiver-distanza-genitori-anziani-estero/

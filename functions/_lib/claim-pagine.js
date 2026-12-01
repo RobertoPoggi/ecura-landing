@@ -6,8 +6,6 @@
 // EC-02 (richiami sparsi) ed EC-06 (meta/title per pagina) NON hanno ancora una regione: restano inerti (contenuto statico).
 export const PAGINE = {
   '/': { blocchi: ['EC-01', 'EC-03', 'EC-05'], jsonld: true },
-  '/bracciale-anziani-detraibile/': { blocchi: [], jsonld: true },
   '/come-funziona-bracciale-ecura/': { blocchi: [], jsonld: true },
   '/guida-cadute-anziani/': { blocchi: [], jsonld: true },
-  '/guida-dispositivi-medici-teleassistenza/': { blocchi: ['EC-12'], jsonld: true },
 };

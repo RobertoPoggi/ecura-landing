@@ -14,7 +14,7 @@ se la variabile e' ancora presente nel dashboard Cloudflare Pages e' ignorata e 
 | D1/asset non disponibili | stale-if-error dalla cache (fino a `stale_max_ore`), altrimenti 503 neutra |
 
 - JSON-LD Product/MedicalDevice/Offer: emesso solo se EC-03 e' ORIGINALE.
-- Pagine gestite (5): `/`, `/bracciale-anziani-detraibile/`, `/come-funziona-bracciale-ecura/`, `/guida-cadute-anziani/`, `/guida-dispositivi-medici-teleassistenza/`. Blocchi (6): EC-01, EC-02, EC-03, EC-05, EC-06, EC-12 (EC-04 ritirato il 30/11, pagina confronto rimossa).
+- Pagine gestite (3): `/`, `/come-funziona-bracciale-ecura/`, `/guida-cadute-anziani/`. Blocchi (5): EC-01, EC-02, EC-03, EC-05, EC-06 (EC-04 ritirato il 30/11, pagina confronto rimossa; EC-12 ritirato l'01/12: `/guida-dispositivi-medici-teleassistenza/` e `/bracciale-anziani-detraibile/` servite con HTTP 410). Regioni marcate solo in home (EC-01, EC-03, EC-05).
 - Fail-safe capture invariato: se `capture-original` fallisce il blocco ORIGINALE non viene pubblicato dal CRM.
 - Le commutazioni di stato sono decisione del titolare dal pannello `/admin/claim-dm`; nessuno stato va forzato dal codice o dall'infrastruttura.
 - Attenzione: in TRANSITORIA/AUTORIZZATA i testi D1 sono pubblicati cosi' come sono (i controlli `controllaPubblicabilita` sono solo avvisi per TRANSITORIA). Verificarli dal pannello prima di commutare.

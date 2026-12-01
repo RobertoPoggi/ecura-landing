@@ -1,6 +1,6 @@
 // Genera functions/_lib/claim-blocchi.json (titolo + pagine per blocco) dal censimento dello snapshot live.
 // Mappatura (corretta dal committente il 22/11): le pagine /blog/* NON sono nel file (sono articoli D1, si correggono in admin
-// come articoli). EC-04 ritirato il 30/11 (pagina eliminata), EC-12 = solo /guida-dispositivi-medici-teleassistenza/.
+// come articoli). EC-04 ritirato il 30/11 ed EC-12 ritirato l'01/12 (pagine servite con 410).
 // EC-03 comprende ogni pagina con JSON-LD Product/MedicalDevice/Offer (omesso quando EC-03 non emette ORIGINALE).
 // Le pagine servono al purge: un superset e' sempre sicuro, una pagina mancante no.
 import fs from 'node:fs';
@@ -22,7 +22,6 @@ const blocchi = {
   'EC-03': { titolo: 'Prezzi + markup strutturale Product/MedicalDevice', pagine: [...pagineCon('EC-03'), ...conJsonLdProdotto] },
   'EC-05': { titolo: 'Testimonial e valutazioni a stelle', pagine: pagineCon('EC-05') },
   'EC-06': { titolo: 'Meta, title, alt, OG', pagine: sitemap.filter(nonBlog) },
-  'EC-12': { titolo: 'Guida dispositivi medici (rilevata live 22/11)', pagine: ['/guida-dispositivi-medici-teleassistenza/'] },
 };
 for (const b of Object.values(blocchi)) b.pagine = [...new Set(b.pagine)].sort();
 fs.writeFileSync('functions/_lib/claim-blocchi.json', JSON.stringify({ _nota: 'Generato da scripts/claim-dm/genera-blocchi.mjs. Mappatura confermata dal committente il 22/11 (niente pagine /blog/*).', blocchi }, null, 2) + '\n');
