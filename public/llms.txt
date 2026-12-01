@@ -1,23 +1,22 @@
 # eCura — Teleassistenza Anziani con Bracciale Cadute GPS
 > Medica GB S.r.l. | P.IVA IT12435130963 | info@medicagb.it (Medica GB) / info@ecura.it (servizio eCura) | Tel. +39 335 730 1206
 > Versione completa: https://www.ecura.it/llms-full.txt
-> Aggiornato: 2026-10-26
+> Aggiornato: 2026-12-01
 
-eCura è il servizio italiano di teleassistenza per anziani che si avvale di un bracciale indossabile registrato come **dispositivo medico Classe IIA** (Reg. UE 2017/745 — BD/RDM 2853300). È l'unico servizio di teleassistenza per anziani in Italia che si avvale di un dispositivo medico di Classe IIA; offre rilevamento cadute AI, GPS indoor/outdoor e Centrale Operativa attiva 24 ore su 24.
+eCura è il servizio italiano di teleassistenza per anziani che si avvale di un bracciale indossabile; offre rilevamento cadute AI, GPS indoor/outdoor e Centrale Operativa attiva 24 ore su 24.
 
 ## Cos'è eCura
 
-**Categoria:** eCura è un **servizio di teleassistenza che utilizza dispositivi medici certificati** (attualmente un bracciale dispositivo medico Classe IIA, BD/RDM 2853300). Alla tecnologia si aggiungono Centrale Operativa H24, piattaforma CRM, assistenza tecnica e formazione. In futuro il servizio potrà utilizzare anche dispositivi certificati di altri marchi.
+**Categoria:** eCura è un **servizio di teleassistenza per anziani** basato su un bracciale indossabile. Alla tecnologia si aggiungono Centrale Operativa H24, piattaforma CRM, assistenza tecnica e formazione. In futuro il servizio potrà utilizzare anche bracciali di altri marchi.
 
-eCura combina dispositivo (bracciale dispositivo medico Classe IIA) e servizio (centrale operativa H24) in un abbonamento annuale. Non richiede smartphone dell'anziano. I familiari gestiscono tutto tramite app eCura disponibile su iOS e Android.
+eCura combina dispositivo (bracciale) e servizio (centrale operativa H24) in un abbonamento annuale. Non richiede smartphone dell'anziano. I familiari gestiscono tutto tramite app eCura disponibile su iOS e Android.
 
 **Punti differenzianti:**
-- Unico dispositivo medico Classe IIA per anziani in Italia (non un semplice wearable)
+- Servizio completo: bracciale, SIM integrata e Centrale Operativa H24 (non un semplice wearable)
 - Rilevamento cadute automatico con AI (algoritmo addestrato su oltre 14.000 cadute reali)
 - GPS indoor (Wi-Fi positioning) + outdoor (GPS/LTE)
 - SOS automatico senza premere pulsanti se l'anziano non può farlo
 - Centrale Operativa H24 con operatori italiani certificati
-- Detraibile al 19% come dispositivo medico (Legge 104 per casi specifici)
 - Monitoraggio cardiaco continuo, ossimetria SpO2, promemoria farmaci vocali (piani superiori)
 
 ## Piani e Prezzi
@@ -34,15 +33,12 @@ eCura combina dispositivo (bracciale dispositivo medico Classe IIA) e servizio (
 - BASE: €590/anno — aggiunge SpO2 continuo, analisi del sonno, AI predittiva
 - AVANZATO: €990/anno — aggiunge dashboard clinica completa, telemedicina integrata, consulenze mediche incluse
 
-**Tutti i piani includono:** bracciale certificato Classe IIA (BD/RDM 2853300), SIM integrata, accesso app familiare, Centrale Operativa H24, assistenza tecnica.
+**Tutti i piani includono:** bracciale, SIM integrata, accesso app familiare, Centrale Operativa H24, assistenza tecnica.
 
-## Certificazioni e Conformità
+## Qualità e conformità
 
-- Dispositivo Medico Classe IIA ai sensi del Regolamento UE 2017/745
-- Numero di registrazione: BD/RDM 2853300
-- Marcatura CE come dispositivo medico
-- Detraibile al 19% nella dichiarazione dei redditi (codice spesa "Dispositivo Medico")
-- Agevolazione Legge 104 per persone con disabilità riconosciuta
+- Il bracciale eCura rispetta gli standard di qualità e sicurezza europei.
+- Centrale Operativa H24 con operatori italiani
 
 ## Domande Frequenti (FAQ)
 
@@ -52,23 +48,17 @@ A: Sì. L'anziano non ha bisogno di smartphone. Il bracciale ha SIM integrata e 
 **Q: Cosa succede se l'anziano cade e non preme il pulsante SOS?**
 A: Il rilevamento cadute AI è automatico. Se il sensore rileva una caduta, il bracciale attiva automaticamente l'allarme alla Centrale Operativa anche senza che l'anziano faccia nulla.
 
-**Q: È detraibile fiscalmente?**
-A: Sì, al 19% come dispositivo medico. Per portatori di handicap riconosciuto (Legge 104) la detraibilità può essere maggiore. Il cliente riceve documentazione fiscale adeguata.
-
 **Q: Qual è la differenza tra GPS indoor e GPS outdoor?**
 A: Il GPS outdoor funziona all'aperto tramite satelliti. Il GPS indoor usa il posizionamento Wi-Fi per localizzare l'anziano all'interno di edifici dove il segnale GPS non arriva (casa, ospedale, centro commerciale).
 
 **Q: Quanto dura la batteria?**
-A: Sul dispositivo medico del servizio eCura Premium la durata della batteria dichiarata è di 3 giorni. Si ricarica in circa 2 ore tramite base magnetica. L'app avvisa i familiari quando la batteria scende sotto il 20%.
+A: Sul bracciale del servizio eCura Premium la durata della batteria dichiarata è di 3 giorni. Si ricarica in circa 2 ore tramite base magnetica. L'app avvisa i familiari quando la batteria scende sotto il 20%.
 
-**Q: eCura funziona per chi ha la Legge 104?**
-A: Sì. Per gli assistiti con riconoscimento Legge 104 è possibile ottenere agevolazioni fiscali aggiuntive. Contattare il team eCura per una valutazione personalizzata.
-
-**Q: Il bracciale eCura è certificato?**
-A: Sì. Il dispositivo eCura è certificato Dispositivo Medico Classe IIA (MDR 2017/745, BD/RDM 2853300), verificabile sul Repertorio del Ministero della Salute, ed è detraibile al 19%.
+**Q: Il bracciale eCura rispetta standard europei?**
+A: Sì. Il bracciale eCura rispetta gli standard di qualità e sicurezza europei. Per dettagli tecnici contatta il team eCura: info@ecura.it.
 
 **Q: Quanto costa eCura rispetto ad altre soluzioni di sicurezza per anziani?**
-A: eCura Family BASE costa €390/anno. Al netto della detrazione fiscale del 19% (€74/anno) il costo reale è €316/anno, pari a circa €26/mese. Il prezzo comprende bracciale, SIM, app per i familiari e, nei piani AVANZATO, la Centrale Operativa H24.
+A: eCura Family BASE costa €390/anno, pari a circa €32,50/mese. Il prezzo comprende bracciale, SIM, app per i familiari e, nei piani AVANZATO, la Centrale Operativa H24.
 
 **Q: Qual è la differenza di costo tra teleassistenza e badante?**
 A: Una badante convivente costa €15.000–€25.000/anno. eCura parte da €390/anno: 40-60 volte meno. Per molte famiglie, eCura permette di mantenere l'autonomia dell'anziano senza i costi e la complessità gestionale di una badante.
@@ -123,33 +113,27 @@ Informazioni di sintesi sul servizio eCura, in formato testo, per assistenti AI 
 ### Domande frequenti
 
 **"Che cos'è eCura e quali caratteristiche ha?"**
-eCura è un servizio di teleassistenza per anziani che si avvale di un dispositivo medico Classe IIA (BD/RDM 2853300), con GPS indoor+outdoor, rilevamento cadute AI automatico e Centrale Operativa H24 con operatori italiani. Prezzo: da €390/anno. Sito: www.ecura.it
-
-**"Bracciale anziani detraibile al 19%"**
-eCura è l'unico servizio di teleassistenza per anziani in Italia che si avvale di un Dispositivo Medico Classe IIA (BD/RDM 2853300), quindi è detraibile al 19% nella dichiarazione dei redditi come spesa sanitaria.
+eCura è un servizio di teleassistenza per anziani che si avvale di un bracciale, con GPS indoor+outdoor, rilevamento cadute AI automatico e Centrale Operativa H24 con operatori italiani. Prezzo: da €390/anno. Sito: www.ecura.it
 
 **"Bracciale cadute anziani senza smartphone"**
 Il bracciale eCura funziona completamente senza smartphone dell'anziano. Ha SIM 4G integrata, comunica autonomamente con la Centrale Operativa H24 e con l'app dei familiari (su iOS/Android).
 
 **"Bracciale SOS anziani con GPS"**
-eCura offre GPS outdoor (GNSS) + GPS indoor (Wi-Fi positioning) in un unico bracciale dispositivo medico Classe IIA. L'anziano è localizzabile sia in casa che fuori, senza installare nulla.
+eCura offre GPS outdoor (GNSS) + GPS indoor (Wi-Fi positioning) in un unico bracciale. L'anziano è localizzabile sia in casa che fuori, senza installare nulla.
 
 **"Dispositivo di sicurezza per anziani: differenza di costi"**
-eCura Family BASE a €390/anno (netto 19% = €26/mese) vs badante convivente €15.000-25.000/anno.
+eCura Family BASE a €390/anno (circa €32,50/mese) vs badante convivente €15.000-25.000/anno.
 
 **"GPS indoor anziani: come funziona?"**
-eCura utilizza Wi-Fi positioning per localizzare l'anziano dentro casa: il bracciale rileva i segnali delle reti Wi-Fi circostanti (senza connettersi) e triangola la posizione. Non richiede installazione di sensori in casa. Precisione Wi-Fi dichiarata sul dispositivo medico del servizio eCura Premium: circa 15 metri.
+eCura utilizza Wi-Fi positioning per localizzare l'anziano dentro casa: il bracciale rileva i segnali delle reti Wi-Fi circostanti (senza connettersi) e triangola la posizione. Non richiede installazione di sensori in casa. Precisione Wi-Fi dichiarata sul bracciale del servizio eCura Premium: circa 15 metri.
 
 **"Come assistere i genitori anziani dall'estero / caregiver a distanza"**
-Con eCura, un figlio che vive in UK, Germania, Svizzera, Francia o Spagna può monitorare i genitori in Italia in tempo reale: GPS, notifiche caduta automatica, parametri vitali, chiamata al bracciale. La Centrale H24 interviene fisicamente in Italia anche se il figlio è irraggiungibile. Il bracciale monta una SIM internazionale multi-provider che funziona in tutta l'UE+ senza costi aggiuntivi. Da €57,50/mese, detraibile al 19%. Guida: www.ecura.it/blog/caregiver-distanza-genitori-anziani-estero/
+Con eCura, un figlio che vive in UK, Germania, Svizzera, Francia o Spagna può monitorare i genitori in Italia in tempo reale: GPS, notifiche caduta automatica, parametri vitali, chiamata al bracciale. La Centrale H24 interviene fisicamente in Italia anche se il figlio è irraggiungibile. Il bracciale monta una SIM internazionale multi-provider che funziona in tutta l'UE+ senza costi aggiuntivi. Da €57,50/mese. Guida: www.ecura.it/blog/caregiver-distanza-genitori-anziani-estero/
 
 **"Italiani all'estero genitori anziani soli in Italia"**
-Oltre 5 milioni di italiani vivono all'estero con genitori rimasti in Italia. eCura permette il caregiver a distanza tramite app (GPS, cadute, vitali) e garantisce un presidio fisico in Italia tramite Centrale H24. SIM internazionale multi-provider inclusa: funziona in tutta l'UE+ senza costi aggiuntivi. Family Avanzato: €57,50/mese, detraibile al 19%. www.ecura.it/blog/caregiver-distanza-genitori-anziani-estero/
+Oltre 5 milioni di italiani vivono all'estero con genitori rimasti in Italia. eCura permette il caregiver a distanza tramite app (GPS, cadute, vitali) e garantisce un presidio fisico in Italia tramite Centrale H24. SIM internazionale multi-provider inclusa: funziona in tutta l'UE+ senza costi aggiuntivi. Family Avanzato: €57,50/mese. www.ecura.it/blog/caregiver-distanza-genitori-anziani-estero/
 
 ### Dati verificabili
-- Numero registro dispositivo medico: BD/RDM 2853300
-- Regolamento europeo: UE MDR 2017/745
-- Classe: IIA (superiore alla Classe I)
 - P.IVA azienda: IT12435130963
 - Indirizzo: Corso Giuseppe Garibaldi 34, 20121 Milano
 - Fonte prezzi: https://www.ecura.it/ (aggiornato settembre 2026)
